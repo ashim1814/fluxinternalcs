@@ -84,7 +84,7 @@ namespace AotForms
             "Esp Box",
             "Esp Corner Box",
             "Esp Distance",
-            "Esp Name",          // NEW
+            "Esp Name",        
             "Esp Health",
             "Esp Fill",
             "Esp Streak",
@@ -983,8 +983,8 @@ namespace AotForms
                 switch (index)
                 {
                     case 0: Config.ESPLine = visualChecked[0]; break;
-                    case 1: Config.ESPBox2 = visualChecked[1]; break;
-                    case 2: Config.ESPBox = visualChecked[2]; break;
+                    case 1: Config.ESPBox = visualChecked[1]; break;
+                    case 2: Config.ESPBox2 = visualChecked[2]; break;
                     case 3: Config.ESPDistance = visualChecked[3]; break;
                     case 4: Config.ESPName = visualChecked[4]; break;   // NEW
                     case 5: Config.ESPHealth = visualChecked[5]; break;
