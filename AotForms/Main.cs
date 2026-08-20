@@ -32,7 +32,7 @@ namespace AotForms
         // UI state arrays
         private bool[] miscChecked = new bool[5];
         private bool[] aimChecked = new bool[4];
-        private bool[] visualChecked = new bool[10]; // index 9 = Game Timer
+        private bool[] visualChecked = new bool[11]; // Now 11 items (0-10)
         private readonly Keys[] assignedKeys = new Keys[7];
         private int listeningBind = -1;
         private int selectedTab = 0;
@@ -78,7 +78,20 @@ namespace AotForms
         // Tabs and Options
         private readonly string[] tabs = { "Aim", "Visuals", "Misc", "Keybind", "Settings" };
         private readonly string[] aimOptions = { "Silent Aim", "Enemy Pull", "Aimbot Rage", "Ignore Knocked" };
-        private readonly string[] visualOptions = { "Esp Line", "Esp Box", "Esp Corner Box", "Esp Distance", "Esp Health", "Esp Fill", "Esp Streak", "Esp Level", "Esp Auto Refresh", "Game Timer" };
+        // Visuals: 11 items (Esp Line, Esp Box, Esp Corner Box, Esp Distance, Esp Name, Esp Health, Esp Fill, Esp Streak, Esp Level, Esp Auto Refresh, Game Timer)
+        private readonly string[] visualOptions = {
+            "Esp Line",
+            "Esp Box",
+            "Esp Corner Box",
+            "Esp Distance",
+            "Esp Name",          // NEW
+            "Esp Health",
+            "Esp Fill",
+            "Esp Streak",
+            "Esp Level",
+            "Esp Auto Refresh",
+            "Game Timer"
+        };
         private readonly string[] miscOptions = { "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up" };
         private readonly string[] keybindFunctions = { "Silent Aim", "Enemy Pull", "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up" };
 
@@ -691,7 +704,6 @@ namespace AotForms
         {
             if (!isGameTimerRunning) return;
 
-            // Use Core.CurrentGame (set by Data thread)
             if (Core.CurrentGame == 0)
             {
                 if (wasInCsRank)
@@ -705,7 +717,6 @@ namespace AotForms
 
             try
             {
-                // Read current mode
                 uint mode = 0;
                 if (!InternalMemory.Read<uint>(Core.CurrentGame + Offsets.CurrentMode, out mode))
                 {
@@ -718,7 +729,7 @@ namespace AotForms
                     return;
                 }
 
-                bool isCsRank = (mode == Offsets.RankingType_CS); // 6
+                bool isCsRank = (mode == Offsets.RankingType_CS);
 
                 if (isCsRank)
                 {
@@ -746,7 +757,6 @@ namespace AotForms
                     }
                     else
                     {
-                        // Not started yet – show 00:00
                         if (!wasInCsRank)
                         {
                             wasInCsRank = true;
@@ -955,7 +965,20 @@ namespace AotForms
 
         private void ApplyVisualOption(int index)
         {
-            if (index < 8)
+            // Index mapping:
+            // 0: Esp Line
+            // 1: Esp Box
+            // 2: Esp Corner Box
+            // 3: Esp Distance
+            // 4: Esp Name (NEW)
+            // 5: Esp Health
+            // 6: Esp Fill
+            // 7: Esp Streak
+            // 8: Esp Level
+            // 9: Esp Auto Refresh
+            // 10: Game Timer
+
+            if (index < 9) // 0..8 are ESP toggles
             {
                 switch (index)
                 {
@@ -963,26 +986,27 @@ namespace AotForms
                     case 1: Config.ESPBox2 = visualChecked[1]; break;
                     case 2: Config.ESPBox = visualChecked[2]; break;
                     case 3: Config.ESPDistance = visualChecked[3]; break;
-                    case 4: Config.ESPHealth = visualChecked[4]; break;
-                    case 5: Config.ESPFillBox = visualChecked[5]; break;
-                    case 6: Config.ESPWinStreak = visualChecked[6]; break;
-                    case 7: Config.ESPLevel = visualChecked[7]; break;
+                    case 4: Config.ESPName = visualChecked[4]; break;   // NEW
+                    case 5: Config.ESPHealth = visualChecked[5]; break;
+                    case 6: Config.ESPFillBox = visualChecked[6]; break;
+                    case 7: Config.ESPWinStreak = visualChecked[7]; break;
+                    case 8: Config.ESPLevel = visualChecked[8]; break;
                 }
                 SetStatus(visualOptions[index] + ": " + (visualChecked[index] ? "ON" : "OFF"),
                     visualChecked[index] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
             }
-            else if (index == 8) // Auto Refresh
+            else if (index == 9) // Auto Refresh
             {
-                if (visualChecked[8]) StartAutoRefresh();
+                if (visualChecked[9]) StartAutoRefresh();
                 else StopAutoRefresh();
-                SetStatus("ESP Auto Refresh: " + (visualChecked[8] ? "ON" : "OFF"),
-                    visualChecked[8] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
+                SetStatus("ESP Auto Refresh: " + (visualChecked[9] ? "ON" : "OFF"),
+                    visualChecked[9] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
             }
-            else if (index == 9) // Game Timer
+            else if (index == 10) // Game Timer
             {
-                if (visualChecked[9]) StartGameTimer();
+                if (visualChecked[10]) StartGameTimer();
                 else StopGameTimer();
-                Config.GameTimerEnabled = visualChecked[9];
+                Config.GameTimerEnabled = visualChecked[10];
             }
         }
 
@@ -1177,12 +1201,13 @@ namespace AotForms
             visualChecked[1] = Config.ESPBox2;
             visualChecked[2] = Config.ESPBox;
             visualChecked[3] = Config.ESPDistance;
-            visualChecked[4] = Config.ESPHealth;
-            visualChecked[5] = Config.ESPFillBox;
-            visualChecked[6] = Config.ESPWinStreak;
-            visualChecked[7] = Config.ESPLevel;
-            visualChecked[8] = false;
-            visualChecked[9] = Config.GameTimerEnabled;
+            visualChecked[4] = Config.ESPName;      // NEW
+            visualChecked[5] = Config.ESPHealth;
+            visualChecked[6] = Config.ESPFillBox;
+            visualChecked[7] = Config.ESPWinStreak;
+            visualChecked[8] = Config.ESPLevel;
+            visualChecked[9] = false; // Auto Refresh off by default
+            visualChecked[10] = Config.GameTimerEnabled;
 
             miscChecked[0] = Config.teliportwall;
             miscChecked[1] = Config.speedint;
@@ -1198,7 +1223,7 @@ namespace AotForms
 
             RegisterAllHotkeys();
 
-            if (visualChecked[9])
+            if (visualChecked[10])
                 StartGameTimer();
 
             whitelistTimer.Start();
