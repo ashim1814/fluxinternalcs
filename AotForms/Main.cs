@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 using Timer = System.Windows.Forms.Timer;
+using System.IO;
 
 namespace AotForms
 {
@@ -33,7 +34,7 @@ namespace AotForms
         private bool[] miscChecked = new bool[5];
         private bool[] aimChecked = new bool[4];
         private bool[] visualChecked = new bool[11]; // Now 11 items (0-10)
-        private readonly Keys[] assignedKeys = new Keys[7];
+        private readonly Keys[] assignedKeys = new Keys[8];
         private int listeningBind = -1;
         private int selectedTab = 0;
         private int keybindScrollOffset;
@@ -62,10 +63,10 @@ namespace AotForms
         private readonly Color accent = Color.FromArgb(210, 76, 190);
 
         // Constants
-        private const int DesignWidth = 400;
-        private const int DesignHeight = 290;
+        private const int DesignWidth = 340;
+        private const int DesignHeight = 260;
         private const int HeaderHeight = 26;
-        private const int ContentOffsetX = -75;
+        private const int ContentOffsetX = -60;
         private const float WindowScale = 1.6f;
         private const float UiFontSize = 7.0f;
         private const float FunctionFontSize = 7.0f;
@@ -93,7 +94,7 @@ namespace AotForms
             "Game Timer"
         };
         private readonly string[] miscOptions = { "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up" };
-        private readonly string[] keybindFunctions = { "Silent Aim", "Enemy Pull", "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up" };
+        private readonly string[] keybindFunctions = { "Silent Aim", "Enemy Pull", "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up", "Hide Menu" };
 
         // ===== CONSTRUCTOR =====
         public Main(IntPtr handle)
@@ -203,6 +204,10 @@ namespace AotForms
                 aimChecked[1] = !aimChecked[1];
                 ApplyAimOption(1);
             }
+            else if (index == 7)  // Hide Menu (index 7)
+            {
+                ToggleMenuVisibility();
+            }
             else
             {
                 int miscIndex = index - 2;
@@ -247,12 +252,12 @@ namespace AotForms
         {
             DrawText(g, "FLUX CORP", new Point(10, 5), 7.5f, FontStyle.Bold, textColor);
             DrawText(g, "MOD MENU V1.0", new Point(85, 5), 7.5f, FontStyle.Bold, accent);
-            DrawText(g, "User: " + Form1.LoggedUser, new Point(10, 18), 5.5f, FontStyle.Regular, mutedText);
-            DrawText(g, "Ready", new Point(250, 8), 6.0f, FontStyle.Bold, Color.FromArgb(120, 230, 120));
 
             using (Pen windowButtonPen = new Pen(Color.FromArgb(190, 190, 190), 1.2f))
             {
+                // Minimize button
                 g.DrawLine(windowButtonPen, DesignWidth - 26, 14, DesignWidth - 20, 14);
+                // Close button (X) - moved left
                 g.DrawLine(windowButtonPen, DesignWidth - 14, 10, DesignWidth - 8, 16);
                 g.DrawLine(windowButtonPen, DesignWidth - 8, 10, DesignWidth - 14, 16);
             }
@@ -260,7 +265,7 @@ namespace AotForms
 
         private void DrawTabs(Graphics g)
         {
-            int[] x = { 90, 165, 240, 315, 395 };
+            int[] x = { 75, 130, 210, 270, 340 };
             for (int i = 0; i < tabs.Length; i++)
             {
                 Color color = i == selectedTab ? textColor : mutedText;
@@ -272,11 +277,11 @@ namespace AotForms
 
             int underlineWidth = selectedTab switch
             {
-                0 => 18,
-                1 => 32,
-                2 => 24,
-                3 => 38,
-                _ => 38
+                0 => 16,   // Aim
+                1 => 28,   // Visuals
+                2 => 20,   // Misc
+                3 => 34,   // Keybind
+                _ => 34
             };
             using (Pen underline = new Pen(accent, 1.2f))
                 g.DrawLine(underline, x[selectedTab], 46, x[selectedTab] + underlineWidth, 46);
@@ -327,11 +332,11 @@ namespace AotForms
         private void DrawKeybindContent(Graphics g)
         {
             DrawText(g, listeningBind >= 0 ? "Press a key to assign, Esc to clear" : "Click a key field, then press a key",
-                new Point(80, 58), 6.2f, FontStyle.Regular,
+                new Point(75, 58), 6.2f, FontStyle.Regular,
                 listeningBind >= 0 ? accent : mutedText, FunctionFontName);
 
             const int listTop = 70;
-            const int listHeight = 195;
+            const int listHeight = 165;
             GraphicsState listState = g.Save();
             g.SetClip(new Rectangle(75, listTop, 220, listHeight));
 
@@ -343,7 +348,12 @@ namespace AotForms
             }
             g.Restore(listState);
 
-            DrawKeybindScrollBar(g, listTop, listHeight);
+            // 🔥 ONLY draw scrollbar if content exceeds visible height
+            int contentHeight = keybindFunctions.Length * 19;
+            if (contentHeight > listHeight)
+            {
+                DrawKeybindScrollBar(g, listTop, listHeight);
+            }
         }
 
         private void DrawKeybindScrollBar(Graphics g, int top, int height)
@@ -386,30 +396,34 @@ namespace AotForms
         {
             DrawOptionRow(g, "Show/Hide Menu", 60, menuVisible);
 
-            DrawButton(g, new Rectangle(80, 110, 90, 18), "Exit Menu");
+            DrawButton(g, new Rectangle(75, 110, 90, 18), "Exit Menu");
 
-            // UID Section
-            DrawText(g, "UID WHITELIST", new Point(80, 135), 6.0f, FontStyle.Bold, accent);
+            // UID Section - Title with Username on the right
+            DrawText(g, "UID WHITELIST", new Point(75, 135), 6.0f, FontStyle.Bold, accent);
+
+            // ===== USERNAME AND EXPIRY ON THE RIGHT =====
+            DrawText(g, "User: " + Form1.LoggedUser, new Point(290, 185), 6.0f, FontStyle.Regular, textColor);
+            DrawText(g, "Expiry: " + Form1.LoggedExpire, new Point(290, 198), 5.5f, FontStyle.Regular, textColor);
 
             string uidDisplay = string.IsNullOrEmpty(currentUid) ? "UID: Not Found" : "UID: " + currentUid;
-            DrawText(g, uidDisplay, new Point(80, 150), 5.5f, FontStyle.Regular,
+            DrawText(g, uidDisplay, new Point(75, 150), 5.5f, FontStyle.Regular,
                 string.IsNullOrEmpty(currentUid) ? mutedText : textColor);
 
             string statusText = isWhitelisted ? "✅ Whitelisted" : "❌ Not Whitelisted";
             Color statusColor = isWhitelisted ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 100, 100);
-            DrawText(g, "Status: " + statusText, new Point(80, 165), 5.5f, FontStyle.Bold, statusColor);
+            DrawText(g, "Status: " + statusText, new Point(75, 165), 5.5f, FontStyle.Bold, statusColor);
 
-            DrawButton(g, new Rectangle(80, 185, 80, 18), "Show UID");
-            DrawButton(g, new Rectangle(170, 185, 80, 18), "Copy UID");
-            DrawButton(g, new Rectangle(80, 210, 100, 18), "Validate UID");
-            DrawButton(g, new Rectangle(190, 210, 100, 18), "Hide / Show");
+            DrawButton(g, new Rectangle(75, 185, 80, 18), "Show UID");
+            DrawButton(g, new Rectangle(165, 185, 80, 18), "Copy UID");
+            DrawButton(g, new Rectangle(75, 210, 100, 18), "Validate UID");
+            DrawButton(g, new Rectangle(185, 210, 90, 18), "Hide / Show");
         }
 
         // ===== UI HELPERS =====
         private void DrawOptionRow(Graphics g, string label, int y, bool isChecked)
         {
-            DrawCheckbox(g, new Rectangle(80, y, CheckboxSize, CheckboxSize), isChecked);
-            DrawText(g, label, new Point(98, y - 1), FunctionFontSize, FontStyle.Regular, textColor, FunctionFontName);
+            DrawCheckbox(g, new Rectangle(75, y, CheckboxSize, CheckboxSize), isChecked);  // Was 80
+            DrawText(g, label, new Point(93, y - 1), FunctionFontSize, FontStyle.Regular, textColor, FunctionFontName);  // Was 98
         }
 
         private void DrawButton(Graphics g, Rectangle button, string label)
@@ -516,7 +530,7 @@ namespace AotForms
         private void FormMouseWheel(object sender, MouseEventArgs e)
         {
             if (selectedTab != 3) return;
-            int maxOffset = Math.Max(0, (keybindFunctions.Length * 19) - 195);
+            int maxOffset = Math.Max(0, (keybindFunctions.Length * 19) - 165);
             keybindScrollOffset = Math.Clamp(keybindScrollOffset - (e.Delta / 120 * 19), 0, maxOffset);
             Invalidate();
         }
@@ -544,8 +558,8 @@ namespace AotForms
             // Tabs
             if (y >= 33 && y <= 50)
             {
-                int[] starts = { 87, 162, 237, 312, 392 };
-                int[] ends = { 120, 195, 270, 350, 425 };
+                int[] starts = { 72, 127, 207, 267, 337 };
+                int[] ends = { 90, 155, 235, 295, 365 };
                 for (int i = 0; i < tabs.Length; i++)
                 {
                     if (contentX >= starts[i] && contentX <= ends[i])
@@ -801,16 +815,20 @@ namespace AotForms
                 }
 
                 string uid = GetPlayerUid();
-                if (!string.IsNullOrEmpty(uid))
+
+                // ✅ ONLY accept valid numeric UIDs
+                if (!string.IsNullOrEmpty(uid) && uid.Length > 5 && long.TryParse(uid, out _))
                 {
                     currentUid = uid;
+                    Config.UserUID = uid;
                     SetStatus("UID found: " + currentUid, Color.FromArgb(120, 230, 120));
                     _ = ValidateUidAsync();
                 }
                 else
                 {
                     currentUid = "";
-                    SetStatus("UID not found. Try again.", Color.FromArgb(255, 100, 100));
+                    Config.UserUID = "";
+                    SetStatus("UID not found. Make sure you're in a match.", Color.FromArgb(255, 100, 100));
                 }
                 Invalidate();
             }
@@ -854,14 +872,47 @@ namespace AotForms
                 return;
             }
 
+            if (!long.TryParse(currentUid, out _))
+            {
+                SetStatus("Invalid UID. Click 'Show UID' first.", Color.FromArgb(255, 200, 100));
+                return;
+            }
+
             try
             {
+                // Clear clipboard first
+                Clipboard.Clear();
+                Thread.Sleep(10);
+
+                // Set the text
                 Clipboard.SetText(currentUid);
-                SetStatus("UID copied to clipboard: " + currentUid, Color.FromArgb(120, 230, 120));
+                Thread.Sleep(50);
+
+                // Verify it was copied
+                string verify = Clipboard.GetText();
+                if (verify == currentUid)
+                {
+                    SetStatus("UID copied to clipboard: " + currentUid, Color.FromArgb(120, 230, 120));
+                }
+                else
+                {
+                    // Try alternative method
+                    Clipboard.SetDataObject(currentUid, true);
+                    Thread.Sleep(50);
+                    verify = Clipboard.GetText();
+                    if (verify == currentUid)
+                    {
+                        SetStatus("UID copied to clipboard: " + currentUid, Color.FromArgb(120, 230, 120));
+                    }
+                    else
+                    {
+                        SetStatus("UID: " + currentUid + " (copy manually)", Color.FromArgb(255, 200, 100));
+                    }
+                }
             }
             catch
             {
-                SetStatus("Failed to copy UID to clipboard.", Color.FromArgb(255, 100, 100));
+                SetStatus("UID: " + currentUid + " (copy manually)", Color.FromArgb(255, 200, 100));
             }
         }
 
@@ -1140,6 +1191,11 @@ namespace AotForms
             {
                 if (assignedKeys[i] != Keys.None && assignedKeys[i] == e.KeyCode)
                 {
+                    // If it's the Hide Menu key (index 7), toggle menu visibility
+                    if (i == 7)
+                    {
+                        ToggleMenuVisibility();
+                    }
                     e.SuppressKeyPress = true;
                     e.Handled = true;
                     return;
@@ -1191,6 +1247,22 @@ namespace AotForms
 
         private async void Main_Load(object sender, EventArgs e)
         {
+            // ===== FORCE CLEAR DEVICE NAME FROM UID =====
+            // If Config.UserUID is not a valid number, clear it
+            if (!string.IsNullOrEmpty(Config.UserUID) && !long.TryParse(Config.UserUID, out _))
+            {
+                Config.UserUID = "";
+                currentUid = "";
+            }
+            else
+            {
+                currentUid = Config.UserUID;
+            }
+
+            // ===== Set rounded corners (moved from InitializeComponent) =====
+            using (var path = RoundedRect(new Rectangle(0, 0, this.Width, this.Height), (int)(6 * WindowScale)))
+                this.Region = new Region(path);
+
             // Load states from Config
             aimChecked[0] = Config.SilentAim;
             aimChecked[1] = Config.teliv2;
@@ -1201,7 +1273,7 @@ namespace AotForms
             visualChecked[1] = Config.ESPBox2;
             visualChecked[2] = Config.ESPBox;
             visualChecked[3] = Config.ESPDistance;
-            visualChecked[4] = Config.ESPName;      // NEW
+            visualChecked[4] = Config.ESPName;
             visualChecked[5] = Config.ESPHealth;
             visualChecked[6] = Config.ESPFillBox;
             visualChecked[7] = Config.ESPWinStreak;

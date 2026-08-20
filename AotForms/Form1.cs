@@ -343,12 +343,26 @@ namespace AotForms
             statusLabel.Text = "Logging in...";
             statusLabel.ForeColor = Color.FromArgb(255, 200, 100);
 
-            string hwid = System.Security.Principal.WindowsIdentity.GetCurrent().User.Value;
-            var res = await SultanApp.LoginAsync(username.Text, password.Text, hwid);
+            string hwid = SultanAuth.Client.GetHWID();  // Use the built-in method
+            var res = await SultanApp.LoginAsync(username.Text, password.Text, hwid);  // ✅
 
             if (res.Success)
             {
-                LoggedUser = username.Text;
+                LoggedUser = res.Username ?? username.Text;  // Use from response
+
+                // ===== CONVERT EXPIRY (Unix timestamp to readable date) =====
+                if (res.Expires > 0)
+                {
+                    // Unix timestamp is in seconds since 1970
+                    DateTimeOffset dateTimeOffset = DateTimeOffset.FromUnixTimeSeconds(res.Expires);
+                    LoggedExpire = dateTimeOffset.ToString("yyyy-MM-dd");
+                    // Or with time: dateTimeOffset.ToString("yyyy-MM-dd HH:mm:ss")
+                }
+                else
+                {
+                    LoggedExpire = "Lifetime";
+                }
+
                 statusLabel.Text = "Login Success!";
                 statusLabel.ForeColor = Color.FromArgb(120, 230, 120);
                 await StartCheat();

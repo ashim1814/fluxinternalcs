@@ -8,11 +8,15 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 
 namespace SultanAuth {
-    public class AuthResult {
+    public class AuthResult
+    {
         public bool Success { get; set; }
         public string Message { get; set; } = "";
         public string Status { get; set; } = "";
         public string? SessionToken { get; set; }
+        public string? Username { get; set; }      // ← ADD THIS
+        public string? Subscription { get; set; }   // ← ADD THIS
+        public long Expires { get; set; }           // ← ADD THIS (Unix timestamp)
     }
 
     public class Client {
@@ -23,6 +27,18 @@ namespace SultanAuth {
 
         public Client(string app, string version, string secret, string ownerId = "") {
             _app = app; _version = version; _secret = secret; _ownerId = ownerId;
+        }
+
+        public static string GetHWID()
+        {
+            try
+            {
+                return System.Security.Principal.WindowsIdentity.GetCurrent().User.Value;
+            }
+            catch
+            {
+                return "UNKNOWN_HWID";
+            }
         }
 
         private async Task<AuthResult> PostAsync(string path, JObject node) {
@@ -38,14 +54,19 @@ namespace SultanAuth {
             
             var resp = await _http.SendAsync(req);
             var doc = JObject.Parse(await resp.Content.ReadAsStringAsync());
-            
-            var r = new AuthResult {
+
+            var r = new AuthResult
+            {
                 Success = doc["success"]?.ToObject<bool>() ?? false,
                 Message = doc["message"]?.ToString() ?? "",
-                Status  = doc["status"]?.ToString() ?? ""
+                Status = doc["status"]?.ToString() ?? "",
+                Username = doc["username"]?.ToString() ?? "",
+                Subscription = doc["subscription"]?.ToString() ?? "",
+                Expires = doc["expires"]?.ToObject<long>() ?? 0
             };
-            
-            if (doc["session_token"] != null) SessionToken = doc["session_token"]?.ToString();
+
+            if (doc["session_token"] != null)
+                SessionToken = doc["session_token"]?.ToString();
             return r;
         }
 

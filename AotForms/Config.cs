@@ -247,7 +247,7 @@ namespace AotForms
 
         // ===== WHITELIST SETTINGS =====
         public static string ApiUrl = "http://usa6.kerit.cloud:9801/check/";
-        public static string UserUID = Environment.UserName + "_" + Environment.MachineName;
+        public static string UserUID = "";
         public static bool IsWhitelisted = false;
 
         internal static bool sound = false;
