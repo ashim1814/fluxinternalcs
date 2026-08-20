@@ -1,0 +1,10 @@
+# Build artifacts
+bin/
+obj/
+*.pdb
+*.obj
+*.exe
+*.dll
+*.ilk
+*.lib
+desktop.ini
