@@ -45,6 +45,9 @@ namespace AotForms
         public static bool AimAtHead = true;
         public static bool AimAtBody = false;
         public static bool AimAtHip = false;
+        public static bool SilentAimMode1 = false;
+        public static bool SilentAimMode2 = false;
+        public static bool SilentAimMode4 = false;
         public static bool spinbot = false;
         public static float SpinSpeed = 10.0f; // Default speed
         public static bool FlipEnemyUpsideDown = false;
@@ -194,6 +197,7 @@ namespace AotForms
         public static bool TeleportMarkEnabled = false;
         public static int TeleportMarkKey = 0; // Key bind
         public static DateTime LastBindChangedAt = DateTime.Now;
+        
 
         // These are CRITICAL - you need to find the actual values for your game version
         public static uint Il2Cpp;           // Base address of libil2cpp

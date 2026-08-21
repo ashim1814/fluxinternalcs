@@ -51,9 +51,6 @@ namespace AotForms
         private static List<Entity>? _entityCache = null;
         private static DateTime _entityCacheTime = DateTime.MinValue;
         private static readonly TimeSpan _entityCacheDuration = TimeSpan.FromMilliseconds(50);
-
-        // Random for offset rotation
-        private static readonly Random _rand = new Random();
         #endregion
 
         #region Public Methods
@@ -167,12 +164,10 @@ namespace AotForms
                     }
                     catch (ThreadInterruptedException)
                     {
-                        // Thread was interrupted - exit cleanly
                         break;
                     }
                     catch (Exception ex) when (ex is ThreadAbortException || ex is OperationCanceledException)
                     {
-                        // Thread abort or cancellation - exit cleanly
                         break;
                     }
                     catch
@@ -191,7 +186,6 @@ namespace AotForms
             }
             catch (Exception ex)
             {
-                // Log error but don't crash
                 Console.WriteLine($"SilentAim2 Worker Error: {ex.Message}");
             }
             finally
@@ -207,30 +201,19 @@ namespace AotForms
             ResetState();
             ClearSilentAim();
 
-            // Wait for thread to exit gracefully (max 500ms)
             if (_thread != null && _thread.IsAlive)
             {
-                // Give thread time to exit naturally
                 if (!_thread.Join(500))
                 {
-                    // Thread didn't exit - interrupt it
                     try
                     {
                         _thread.Interrupt();
-                        // Wait another 100ms after interrupt
                         _thread.Join(100);
                     }
                     catch
                     {
                         // Ignore any errors during interrupt
                     }
-                }
-
-                // If still alive, detach and let it die naturally
-                if (_thread.IsAlive)
-                {
-                    // The thread will exit when _cancelRequested is true and it checks the flag
-                    // Just detach and let GC handle it
                 }
                 _thread = null;
             }
@@ -317,21 +300,37 @@ namespace AotForms
                 : Vector3.Zero;
         }
 
-        // BYPASS: Rotate between different offsets to avoid pattern detection
-        private static uint GetTargetOffset(uint weaponData)
+        // ===== GET SELECTED OFFSET BASED ON CONFIG MODE =====
+        private static uint GetSelectedOffset(uint weaponData)
         {
-            int offsetChoice = _rand.Next(0, 3);
+            // Mode 1 (sAim1) - Default if nothing selected
+            if (Config.SilentAimMode1)
+                return weaponData + Offsets.sAim1;
 
-            switch (offsetChoice)
+            // Mode 2 (sAim2)
+            if (Config.SilentAimMode2)
+                return weaponData + Offsets.sAim2;
+
+            // Mode 4 (sAim4)
+            if (Config.SilentAimMode4)
+                return weaponData + Offsets.sAim4;
+
+            // Default to Mode 1 if nothing selected
+            return weaponData + Offsets.sAim1;
+        }
+
+        // ===== APPLY DIRECTION WRITES WITH SELECTED MODE =====
+        private static void ApplyDirectionWrites(Vector3 direction)
+        {
+            try
             {
-                case 0:
-                    return weaponData + Offsets.sAim1;
-                case 1:
-                    return weaponData + Offsets.sAim4;
-                case 2:
-                default:
-                    return weaponData + Offsets.sAim2;
+                uint selectedOffset = GetSelectedOffset(_cachedWeaponData);
+                for (int i = 0; i < WRITE_COUNT; i++)
+                {
+                    InternalMemory.Write<Vector3>(selectedOffset, direction);
+                }
             }
+            catch { }
         }
 
         private static void ApplyCachedDirection(uint localPlayer)
@@ -341,13 +340,7 @@ namespace AotForms
 
             try
             {
-                // Use WRITE_COUNT (35 writes - sweet spot)
-                for (int i = 0; i < WRITE_COUNT; i++)
-                {
-                    // BYPASS: Rotate offset for each write
-                    uint currentOffset = GetTargetOffset(_cachedWeaponData);
-                    InternalMemory.Write<Vector3>(currentOffset, _cachedDirection);
-                }
+                ApplyDirectionWrites(_cachedDirection);
             }
             catch { }
         }
@@ -395,27 +388,15 @@ namespace AotForms
                 if (_cacheValid && _cachedWeaponOffset != 0 &&
                     Vector3.Distance(_cachedDirection, direction) < 0.001f)
                 {
-                    // Write 35 times - optimal balance with rotating offsets
-                    for (int i = 0; i < WRITE_COUNT; i++)
-                    {
-                        // BYPASS: Rotate offset for each write
-                        uint currentOffset = GetTargetOffset(_cachedWeaponData);
-                        InternalMemory.Write<Vector3>(currentOffset, direction);
-                    }
+                    ApplyDirectionWrites(direction);
                     return true;
                 }
 
                 _cachedDirection = direction;
-                _cachedWeaponOffset = 1; // Just mark as valid, actual offset rotates
+                _cachedWeaponOffset = 1;
                 _cacheValid = true;
 
-                // Write 35 times - optimal balance with rotating offsets
-                for (int i = 0; i < WRITE_COUNT; i++)
-                {
-                    // BYPASS: Rotate offset for each write
-                    uint currentOffset = GetTargetOffset(_cachedWeaponData);
-                    InternalMemory.Write<Vector3>(currentOffset, direction);
-                }
+                ApplyDirectionWrites(direction);
 
                 return true;
             }
@@ -435,7 +416,7 @@ namespace AotForms
                 {
                     if (InternalMemory.Read<uint>(weapon + Offsets.WeaponData, out uint weaponData) && weaponData != 0)
                     {
-                        // BYPASS: Clear all three offsets
+                        // Clear all three offsets to be safe
                         if (Offsets.sAim1 != 0)
                         {
                             InternalMemory.Write<Vector3>(weaponData + Offsets.sAim1, Vector3.Zero);

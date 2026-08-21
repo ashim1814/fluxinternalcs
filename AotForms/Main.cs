@@ -33,11 +33,16 @@ namespace AotForms
         // UI state arrays
         private bool[] miscChecked = new bool[6];
         private bool[] aimChecked = new bool[4];
-        private bool[] visualChecked = new bool[11]; // Now 11 items (0-10)
+        private bool[] visualChecked = new bool[11];
         private readonly Keys[] assignedKeys = new Keys[9];
         private int listeningBind = -1;
         private int selectedTab = 0;
         private int keybindScrollOffset;
+
+        // Silent Aim Mode Dropdown
+        private bool showModeDropdown = false;
+        private int selectedModeIndex = 0; // 0=Mode1, 1=Mode2, 2=Mode4
+        private readonly string[] modeOptions = { "Mode 1", "Mode 2", "Mode 4" };
 
         // Status Overlay
         private StatusOverlayForm statusOverlay;
@@ -79,7 +84,6 @@ namespace AotForms
         // Tabs and Options
         private readonly string[] tabs = { "Aim", "Visuals", "Misc", "Keybind", "Settings" };
         private readonly string[] aimOptions = { "Silent Aim", "Enemy Pull", "Aimbot Rage", "Ignore Knocked" };
-        // Visuals: 11 items (Esp Line, Esp Box, Esp Corner Box, Esp Distance, Esp Name, Esp Health, Esp Fill, Esp Streak, Esp Level, Esp Auto Refresh, Game Timer)
         private readonly string[] visualOptions = {
             "Esp Line",
             "Esp Box",
@@ -251,6 +255,12 @@ namespace AotForms
             DrawTabs(g);
             DrawContent(g);
             g.Restore(contentState);
+
+            // Draw dropdown popup if shown
+            if (showModeDropdown && selectedTab == 0)
+            {
+                DrawDropdownPopup(g);
+            }
         }
 
         private void DrawHeader(Graphics g)
@@ -282,10 +292,10 @@ namespace AotForms
 
             int underlineWidth = selectedTab switch
             {
-                0 => 16,   // Aim
-                1 => 28,   // Visuals
-                2 => 20,   // Misc
-                3 => 34,   // Keybind
+                0 => 16,
+                1 => 28,
+                2 => 20,
+                3 => 34,
                 _ => 34
             };
             using (Pen underline = new Pen(accent, 1.2f))
@@ -309,8 +319,45 @@ namespace AotForms
             int y = 60;
             for (int i = 0; i < aimOptions.Length; i++)
             {
-                DrawOptionRow(g, aimOptions[i], y, aimChecked[i]);
+                if (i == 0) // Silent Aim - draw with dropdown
+                {
+                    DrawOptionRowWithDropdown(g, aimOptions[i], y, aimChecked[i]);
+                }
+                else
+                {
+                    DrawOptionRow(g, aimOptions[i], y, aimChecked[i]);
+                }
                 y += 16;
+            }
+        }
+
+        private void DrawOptionRowWithDropdown(Graphics g, string label, int y, bool isChecked)
+        {
+            // Draw checkbox
+            DrawCheckbox(g, new Rectangle(75, y, CheckboxSize, CheckboxSize), isChecked);
+            DrawText(g, label, new Point(93, y - 1), FunctionFontSize, FontStyle.Regular, textColor, FunctionFontName);
+
+            // Draw dropdown box next to it
+            Rectangle dropdownRect = new Rectangle(190, y - 2, 70, 14);
+            using (GraphicsPath shape = RoundedRect(dropdownRect, 3))
+            using (Brush fill = new SolidBrush(Color.FromArgb(25, 25, 31)))
+            using (Pen outline = new Pen(Color.FromArgb(75, 75, 85), 0.8f))
+            {
+                g.FillPath(fill, shape);
+                g.DrawPath(outline, shape);
+            }
+
+            // Draw selected mode text
+            string selectedText = modeOptions[selectedModeIndex];
+            DrawText(g, selectedText, new Point(dropdownRect.X + 4, y), 6.2f,
+                FontStyle.Regular, accent, FunctionFontName);
+
+            // Draw dropdown arrow
+            using (Pen arrowPen = new Pen(mutedText, 1.2f))
+            {
+                g.DrawLine(arrowPen, dropdownRect.Right - 12, dropdownRect.Y + 4, dropdownRect.Right - 6, dropdownRect.Y + 4);
+                g.DrawLine(arrowPen, dropdownRect.Right - 10, dropdownRect.Y + 8, dropdownRect.Right - 8, dropdownRect.Y + 8);
+                g.DrawLine(arrowPen, dropdownRect.Right - 12, dropdownRect.Y + 12, dropdownRect.Right - 6, dropdownRect.Y + 12);
             }
         }
 
@@ -353,7 +400,6 @@ namespace AotForms
             }
             g.Restore(listState);
 
-            // 🔥 ONLY draw scrollbar if content exceeds visible height
             int contentHeight = keybindFunctions.Length * 19;
             if (contentHeight > listHeight)
             {
@@ -427,8 +473,8 @@ namespace AotForms
         // ===== UI HELPERS =====
         private void DrawOptionRow(Graphics g, string label, int y, bool isChecked)
         {
-            DrawCheckbox(g, new Rectangle(75, y, CheckboxSize, CheckboxSize), isChecked);  // Was 80
-            DrawText(g, label, new Point(93, y - 1), FunctionFontSize, FontStyle.Regular, textColor, FunctionFontName);  // Was 98
+            DrawCheckbox(g, new Rectangle(75, y, CheckboxSize, CheckboxSize), isChecked);
+            DrawText(g, label, new Point(93, y - 1), FunctionFontSize, FontStyle.Regular, textColor, FunctionFontName);
         }
 
         private void DrawButton(Graphics g, Rectangle button, string label)
@@ -505,6 +551,42 @@ namespace AotForms
             return path;
         }
 
+        // ===== DROPDOWN POPUP =====
+        private void DrawDropdownPopup(Graphics g)
+        {
+            int startY = 60 + 16; // Below Silent Aim row
+            int dropdownWidth = 70;
+            int dropdownX = 190;
+
+            // Draw dropdown background
+            Rectangle dropdownRect = new Rectangle(dropdownX, startY - 2, dropdownWidth, modeOptions.Length * 14 + 2);
+            using (GraphicsPath shape = RoundedRect(dropdownRect, 3))
+            using (Brush fill = new SolidBrush(Color.FromArgb(30, 30, 38)))
+            using (Pen outline = new Pen(Color.FromArgb(75, 75, 85), 0.8f))
+            {
+                g.FillPath(fill, shape);
+                g.DrawPath(outline, shape);
+            }
+
+            // Draw each option
+            for (int i = 0; i < modeOptions.Length; i++)
+            {
+                int y = startY + (i * 14);
+                Color color = (i == selectedModeIndex) ? accent : textColor;
+                DrawText(g, modeOptions[i], new Point(dropdownX + 4, y), 6.2f,
+                    FontStyle.Regular, color, FunctionFontName);
+
+                // Draw highlight for selected
+                if (i == selectedModeIndex)
+                {
+                    using (Pen highlight = new Pen(accent, 0.5f))
+                    {
+                        g.DrawLine(highlight, dropdownX + 2, y + 12, dropdownX + dropdownWidth - 2, y + 12);
+                    }
+                }
+            }
+        }
+
         // ===== MOUSE AND KEYBOARD =====
         private void FormMouseDown(object sender, MouseEventArgs e)
         {
@@ -570,6 +652,8 @@ namespace AotForms
                     if (contentX >= starts[i] && contentX <= ends[i])
                     {
                         selectedTab = i;
+                        // Close dropdown when switching tabs
+                        showModeDropdown = false;
                         Invalidate();
                         return;
                     }
@@ -594,16 +678,96 @@ namespace AotForms
         private void HandleAimClick(int x, int y)
         {
             int currentY = 60;
+
             for (int i = 0; i < aimOptions.Length; i++)
             {
-                if (IsOptionHit(x, y, currentY))
+                if (i == 0) // Silent Aim
                 {
-                    aimChecked[i] = !aimChecked[i];
-                    ApplyAimOption(i);
+                    // Check if clicking on checkbox (left side)
+                    if (x >= 75 && x <= 85 && y >= currentY - 2 && y <= currentY + CheckboxSize + 2)
+                    {
+                        aimChecked[i] = !aimChecked[i];
+                        ApplyAimOption(i);
+                        Invalidate();
+                        return;
+                    }
+
+                    // Check if clicking on dropdown (right side)
+                    if (x >= 190 && x <= 260 && y >= currentY - 2 && y <= currentY + 14)
+                    {
+                        showModeDropdown = !showModeDropdown;
+                        Invalidate();
+                        return;
+                    }
+
+                    // Check if clicking on label (middle)
+                    if (x >= 93 && x < 190 && y >= currentY - 2 && y <= currentY + CheckboxSize + 2)
+                    {
+                        aimChecked[i] = !aimChecked[i];
+                        ApplyAimOption(i);
+                        Invalidate();
+                        return;
+                    }
+                }
+                else
+                {
+                    if (IsOptionHit(x, y, currentY))
+                    {
+                        aimChecked[i] = !aimChecked[i];
+                        ApplyAimOption(i);
+                        Invalidate();
+                        return;
+                    }
+                }
+
+                currentY += 16;
+            }
+
+            // Handle dropdown selection if dropdown is shown
+            if (showModeDropdown)
+            {
+                HandleDropdownClick(x, y);
+            }
+        }
+
+        private void HandleDropdownClick(int x, int y)
+        {
+            int startY = 60 + 16; // Below Silent Aim row
+            int dropdownWidth = 70;
+            int dropdownX = 190;
+
+            // Check if clicking outside dropdown
+            if (x < dropdownX || x > dropdownX + dropdownWidth || y < startY - 2 || y > startY + (modeOptions.Length * 14))
+            {
+                showModeDropdown = false;
+                Invalidate();
+                return;
+            }
+
+            for (int i = 0; i < modeOptions.Length; i++)
+            {
+                int optionY = startY + (i * 14);
+                if (y >= optionY - 2 && y <= optionY + 14)
+                {
+                    selectedModeIndex = i;
+                    showModeDropdown = false;
+
+                    // Update Config
+                    Config.SilentAimMode1 = (i == 0);
+                    Config.SilentAimMode2 = (i == 1);
+                    Config.SilentAimMode4 = (i == 2);
+
+                    // If Silent Aim is enabled, restart it to apply new mode
+                    if (Config.SilentAim)
+                    {
+                        SilentAim2.Stop();
+                        SilentAim2.Start();
+                    }
+
+                    SetStatus("Silent Aim Mode: " + modeOptions[i], Color.FromArgb(120, 230, 120));
                     Invalidate();
                     return;
                 }
-                currentY += 16;
             }
         }
 
@@ -786,8 +950,30 @@ namespace AotForms
             // Any other threads will stop when the form closes
         }
 
-        // ===== GAME TIMER =====
+        // ===== SILENT AIM MODE APPLICATION =====
+        private void ApplyCurrentMode()
+        {
+            switch (selectedModeIndex)
+            {
+                case 0:
+                    Config.SilentAimMode1 = true;
+                    Config.SilentAimMode2 = false;
+                    Config.SilentAimMode4 = false;
+                    break;
+                case 1:
+                    Config.SilentAimMode1 = false;
+                    Config.SilentAimMode2 = true;
+                    Config.SilentAimMode4 = false;
+                    break;
+                case 2:
+                    Config.SilentAimMode1 = false;
+                    Config.SilentAimMode2 = false;
+                    Config.SilentAimMode4 = true;
+                    break;
+            }
+        }
 
+        // ===== GAME TIMER =====
         private void StartGameTimer()
         {
             if (isGameTimerRunning) return;
@@ -909,7 +1095,6 @@ namespace AotForms
 
                 string uid = GetPlayerUid();
 
-                // ✅ ONLY accept valid numeric UIDs
                 if (!string.IsNullOrEmpty(uid) && uid.Length > 5 && long.TryParse(uid, out _))
                 {
                     currentUid = uid;
@@ -973,15 +1158,11 @@ namespace AotForms
 
             try
             {
-                // Clear clipboard first
                 Clipboard.Clear();
                 Thread.Sleep(10);
-
-                // Set the text
                 Clipboard.SetText(currentUid);
                 Thread.Sleep(50);
 
-                // Verify it was copied
                 string verify = Clipboard.GetText();
                 if (verify == currentUid)
                 {
@@ -989,7 +1170,6 @@ namespace AotForms
                 }
                 else
                 {
-                    // Try alternative method
                     Clipboard.SetDataObject(currentUid, true);
                     Thread.Sleep(50);
                     verify = Clipboard.GetText();
@@ -1081,9 +1261,18 @@ namespace AotForms
         {
             switch (index)
             {
-                case 0:
-                    if (aimChecked[0]) { Config.SilentAim = true; SilentAim2.Start(); }
-                    else { Config.SilentAim = false; SilentAim2.Stop(); }
+                case 0: // Silent Aim
+                    if (aimChecked[0])
+                    {
+                        Config.SilentAim = true;
+                        ApplyCurrentMode();
+                        SilentAim2.Start();
+                    }
+                    else
+                    {
+                        Config.SilentAim = false;
+                        SilentAim2.Stop();
+                    }
                     SetStatus("Silent Aim: " + (aimChecked[0] ? "ON" : "OFF"),
                         aimChecked[0] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
                     break;
@@ -1109,20 +1298,7 @@ namespace AotForms
 
         private void ApplyVisualOption(int index)
         {
-            // Index mapping:
-            // 0: Esp Line
-            // 1: Esp Box
-            // 2: Esp Corner Box
-            // 3: Esp Distance
-            // 4: Esp Name (NEW)
-            // 5: Esp Health
-            // 6: Esp Fill
-            // 7: Esp Streak
-            // 8: Esp Level
-            // 9: Esp Auto Refresh
-            // 10: Game Timer
-
-            if (index < 9) // 0..8 are ESP toggles
+            if (index < 9)
             {
                 switch (index)
                 {
@@ -1130,7 +1306,7 @@ namespace AotForms
                     case 1: Config.ESPBox = visualChecked[1]; break;
                     case 2: Config.ESPBox2 = visualChecked[2]; break;
                     case 3: Config.ESPDistance = visualChecked[3]; break;
-                    case 4: Config.ESPName = visualChecked[4]; break;   // NEW
+                    case 4: Config.ESPName = visualChecked[4]; break;
                     case 5: Config.ESPHealth = visualChecked[5]; break;
                     case 6: Config.ESPFillBox = visualChecked[6]; break;
                     case 7: Config.ESPWinStreak = visualChecked[7]; break;
@@ -1139,14 +1315,14 @@ namespace AotForms
                 SetStatus(visualOptions[index] + ": " + (visualChecked[index] ? "ON" : "OFF"),
                     visualChecked[index] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
             }
-            else if (index == 9) // Auto Refresh
+            else if (index == 9)
             {
                 if (visualChecked[9]) StartAutoRefresh();
                 else StopAutoRefresh();
                 SetStatus("ESP Auto Refresh: " + (visualChecked[9] ? "ON" : "OFF"),
                     visualChecked[9] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
             }
-            else if (index == 10) // Game Timer
+            else if (index == 10)
             {
                 if (visualChecked[10]) StartGameTimer();
                 else StopGameTimer();
@@ -1188,7 +1364,6 @@ namespace AotForms
                     SetStatus("Climb Up: " + (miscChecked[4] ? "ON" : "OFF"),
                         miscChecked[4] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
                     break;
-
                 case 5:
                     if (miscChecked[5])
                     {
@@ -1226,9 +1401,8 @@ namespace AotForms
                     {
                         try
                         {
-                            // ===== FULL REFRESH (Matches your old working code) =====
-                            Core.Entities = new();           // ← Reset entities
-                            InternalMemory.Cache = new();    // ← Clear cache (FIXED!)
+                            Core.Entities = new();
+                            InternalMemory.Cache = new();
                         }
                         catch { }
                         try { Thread.Sleep(4000); }
@@ -1282,7 +1456,6 @@ namespace AotForms
         // ===== KEYBOARD BINDINGS (local + global) =====
         private void FormKeyDown(object sender, KeyEventArgs e)
         {
-            // Listening for key assignment
             if (listeningBind >= 0)
             {
                 Keys newKey = e.KeyCode == Keys.Escape ? Keys.None : e.KeyCode;
@@ -1295,12 +1468,10 @@ namespace AotForms
                 return;
             }
 
-            // Check local bound key – we do NOT toggle here to prevent double-toggle
             for (int i = 0; i < assignedKeys.Length; i++)
             {
                 if (assignedKeys[i] != Keys.None && assignedKeys[i] == e.KeyCode)
                 {
-                    // If it's the Hide Menu key (index 8), toggle menu visibility
                     if (i == 8)
                     {
                         ToggleMenuVisibility();
@@ -1355,8 +1526,6 @@ namespace AotForms
 
         private async void Main_Load(object sender, EventArgs e)
         {
-            // ===== FORCE CLEAR DEVICE NAME FROM UID =====
-            // If Config.UserUID is not a valid number, clear it
             if (!string.IsNullOrEmpty(Config.UserUID) && !long.TryParse(Config.UserUID, out _))
             {
                 Config.UserUID = "";
@@ -1367,7 +1536,6 @@ namespace AotForms
                 currentUid = Config.UserUID;
             }
 
-            // ===== Set rounded corners (moved from InitializeComponent) =====
             using (var path = RoundedRect(new Rectangle(0, 0, this.Width, this.Height), (int)(6 * WindowScale)))
                 this.Region = new Region(path);
 
@@ -1386,7 +1554,7 @@ namespace AotForms
             visualChecked[6] = Config.ESPFillBox;
             visualChecked[7] = Config.ESPWinStreak;
             visualChecked[8] = Config.ESPLevel;
-            visualChecked[9] = false; // Auto Refresh off by default
+            visualChecked[9] = false;
             visualChecked[10] = Config.GameTimerEnabled;
 
             miscChecked[0] = Config.teliportwall;
@@ -1395,6 +1563,12 @@ namespace AotForms
             miscChecked[3] = Config.FlipEnemyUpsideDown;
             miscChecked[4] = Config.ClimbUpEnabled;
             miscChecked[5] = Config.TeleportMarkEnabled;
+
+            // Load Silent Aim mode
+            if (Config.SilentAimMode1) selectedModeIndex = 0;
+            else if (Config.SilentAimMode2) selectedModeIndex = 1;
+            else if (Config.SilentAimMode4) selectedModeIndex = 2;
+            else selectedModeIndex = 0; // Default
 
             isWhitelisted = Config.IsWhitelisted;
             currentUid = Config.UserUID;
