@@ -31,10 +31,10 @@ namespace AotForms
         private Point dragStart;
 
         // UI state arrays
-        private bool[] miscChecked = new bool[5];
+        private bool[] miscChecked = new bool[6];
         private bool[] aimChecked = new bool[4];
         private bool[] visualChecked = new bool[11]; // Now 11 items (0-10)
-        private readonly Keys[] assignedKeys = new Keys[8];
+        private readonly Keys[] assignedKeys = new Keys[9];
         private int listeningBind = -1;
         private int selectedTab = 0;
         private int keybindScrollOffset;
@@ -93,8 +93,8 @@ namespace AotForms
             "Esp Auto Refresh",
             "Game Timer"
         };
-        private readonly string[] miscOptions = { "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up" };
-        private readonly string[] keybindFunctions = { "Silent Aim", "Enemy Pull", "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up", "Hide Menu" };
+        private readonly string[] miscOptions = { "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up", "Teleport Mark" };
+        private readonly string[] keybindFunctions = { "Silent Aim", "Enemy Pull", "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up", "Teleport Mark", "Hide Menu" };
 
         // ===== CONSTRUCTOR =====
         public Main(IntPtr handle)
@@ -204,7 +204,14 @@ namespace AotForms
                 aimChecked[1] = !aimChecked[1];
                 ApplyAimOption(1);
             }
-            else if (index == 7)  // Hide Menu (index 7)
+
+            else if (index == 7)  
+            {
+                miscChecked[5] = !miscChecked[5]; 
+                ApplyMiscOption(5);
+            }
+
+            else if (index == 8)  
             {
                 ToggleMenuVisibility();
             }
@@ -402,8 +409,8 @@ namespace AotForms
             DrawText(g, "UID WHITELIST", new Point(75, 135), 6.0f, FontStyle.Bold, accent);
 
             // ===== USERNAME AND EXPIRY ON THE RIGHT =====
-            DrawText(g, "User: " + Form1.LoggedUser, new Point(290, 185), 6.0f, FontStyle.Regular, textColor);
-            DrawText(g, "Expiry: " + Form1.LoggedExpire, new Point(290, 198), 5.5f, FontStyle.Regular, textColor);
+            DrawText(g, "User: " + Form1.LoggedUser, new Point(290, 205), 6.0f, FontStyle.Regular, textColor);
+            DrawText(g, "Expiry: " + Form1.LoggedExpire, new Point(290, 218), 5.5f, FontStyle.Regular, textColor);
 
             string uidDisplay = string.IsNullOrEmpty(currentUid) ? "UID: Not Found" : "UID: " + currentUid;
             DrawText(g, uidDisplay, new Point(75, 150), 5.5f, FontStyle.Regular,
@@ -1095,6 +1102,21 @@ namespace AotForms
                     SetStatus("Climb Up: " + (miscChecked[4] ? "ON" : "OFF"),
                         miscChecked[4] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
                     break;
+
+                case 5:
+                    if (miscChecked[5])
+                    {
+                        Config.TeleportMarkEnabled = true;
+                        TeleportMark.Work();
+                    }
+                    else
+                    {
+                        Config.TeleportMarkEnabled = false;
+                        TeleportMark.Stop();
+                    }
+                    SetStatus("Teleport Mark: " + (miscChecked[5] ? "ON" : "OFF"),
+                        miscChecked[5] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
+                    break;
             }
         }
 
@@ -1192,7 +1214,7 @@ namespace AotForms
                 if (assignedKeys[i] != Keys.None && assignedKeys[i] == e.KeyCode)
                 {
                     // If it's the Hide Menu key (index 7), toggle menu visibility
-                    if (i == 7)
+                    if (i == 8)
                     {
                         ToggleMenuVisibility();
                     }
@@ -1286,6 +1308,7 @@ namespace AotForms
             miscChecked[2] = Config.undergroundkill;
             miscChecked[3] = Config.FlipEnemyUpsideDown;
             miscChecked[4] = Config.ClimbUpEnabled;
+            miscChecked[5] = Config.TeleportMarkEnabled;
 
             isWhitelisted = Config.IsWhitelisted;
             currentUid = Config.UserUID;

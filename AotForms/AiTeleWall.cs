@@ -15,7 +15,6 @@ namespace Client
         private static Task tpTask;
         private static CancellationTokenSource cts = new();
         private static bool isRunning = false;
-        private static bool hasTriggered = false;
 
         // Keep your existing config names
         private static float teleportDistance
@@ -48,15 +47,7 @@ namespace Client
                         // Using YOUR existing config
                         if (!Config.teliportwall)
                         {
-                            hasTriggered = false;
                             await Task.Delay(50, cts.Token);
-                            continue;
-                        }
-
-                        // Only run ONCE per toggle
-                        if (hasTriggered)
-                        {
-                            await Task.Delay(10, cts.Token);
                             continue;
                         }
 
@@ -123,8 +114,9 @@ namespace Client
                         }
                         freezeTimer.Stop();
 
-                        // Mark as triggered - won't run again until toggled
-                        hasTriggered = true;
+                        // ===== SMALL DELAY AFTER TELEPORT =====
+                        // Prevents immediate re-trigger and gives time for game to register
+                        await Task.Delay(100, cts.Token);
                     }
                     catch (OperationCanceledException)
                     {
@@ -149,10 +141,9 @@ namespace Client
             }
             catch { }
             isRunning = false;
-            hasTriggered = false;
         }
 
         internal static void SetTeleportDistance(float distance) => teleportDistance = distance;
-        internal static void SetTeleportDelay(int delay) { } // Not used in friend's method
+        internal static void SetTeleportDelay(int delay) { }
     }
 }

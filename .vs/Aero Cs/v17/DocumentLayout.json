@@ -3,16 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\aitelewall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\aitelewall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|C:\\Users\\Ashim\\Desktop\\FluxCorp\\aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\markteleport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\markteleport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\internalmemory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -21,10 +33,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\sultanauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\sultanauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\whitelisthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -46,11 +54,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 170,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs",
               "RelativeDocumentMoniker": "AotForms\\Form1.cs",
@@ -72,7 +80,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
+              "Title": "AiTeleWall.cs",
+              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AiTeleWall.cs",
+              "RelativeDocumentMoniker": "AotForms\\AiTeleWall.cs",
+              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AiTeleWall.cs",
+              "RelativeToolTip": "AotForms\\AiTeleWall.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-21T07:04:34.82Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "SultanAuth.cs",
               "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\SultanAuth.cs",
               "RelativeDocumentMoniker": "AotForms\\SultanAuth.cs",
@@ -84,19 +105,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 3,
               "Title": "Config.cs",
               "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Config.cs",
               "RelativeDocumentMoniker": "AotForms\\Config.cs",
               "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Config.cs",
               "RelativeToolTip": "AotForms\\Config.cs",
-              "ViewState": "AgIAAAoBAAAAAAAAAAAgwDMBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAKsAAAAAAAAAAIA0wMEAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-20T16:26:11.498Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "InternalMemory.cs",
               "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\InternalMemory.cs",
               "RelativeDocumentMoniker": "AotForms\\InternalMemory.cs",
@@ -105,30 +126,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-20T16:05:11.195Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs",
-              "RelativeDocumentMoniker": "AotForms\\Form1.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs [Design]",
-              "RelativeToolTip": "AotForms\\Form1.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-20T16:04:43.942Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Main.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Main.cs",
-              "RelativeDocumentMoniker": "AotForms\\Main.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Main.cs",
-              "RelativeToolTip": "AotForms\\Main.cs",
-              "ViewState": "AgIAAH8BAAAAAAAAAAAMwJgBAABQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-20T15:45:33.832Z",
-              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -143,7 +140,42 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
+              "Title": "Main.cs",
+              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Main.cs",
+              "RelativeDocumentMoniker": "AotForms\\Main.cs",
+              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Main.cs",
+              "RelativeToolTip": "AotForms\\Main.cs",
+              "ViewState": "AgIAAIUBAAAAAAAAAAAMwKUBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-20T15:45:33.832Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Markteleport.cs",
+              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Markteleport.cs",
+              "RelativeDocumentMoniker": "AotForms\\Markteleport.cs",
+              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Markteleport.cs",
+              "RelativeToolTip": "AotForms\\Markteleport.cs",
+              "ViewState": "AgIAAAoBAAAAAAAAAAAIwCMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-21T06:17:51.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs",
+              "RelativeDocumentMoniker": "AotForms\\Form1.cs",
+              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs [Design]",
+              "RelativeToolTip": "AotForms\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-20T16:04:43.942Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "WhitelistHelper.cs",
               "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\WhitelistHelper.cs",
               "RelativeDocumentMoniker": "AotForms\\WhitelistHelper.cs",
@@ -155,7 +187,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "AntiCheatBypass.cs",
               "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AntiCheatBypass.cs",
               "RelativeDocumentMoniker": "AotForms\\AntiCheatBypass.cs",

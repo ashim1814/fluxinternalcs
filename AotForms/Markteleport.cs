@@ -1,231 +1,308 @@
 ﻿using System;
 using System.Numerics;
 using System.Threading;
-using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace AotForms
 {
     internal static class TeleportMark
     {
-        private static Task? _task;
-        private static CancellationTokenSource? _cts;
-        private static bool _isRunning = false;
+        private static Thread _workerThread;
+        private static volatile bool _isRunning = false;
         private static uint _staticGameFacade = 0;
-        private static Vector3 _lastMarkPos = Vector3.Zero;
-        private static uint _currentGame = 0;
         private static bool _isTeleporting = false;
+        private static bool _isLevitating = false;
+        private static bool _isDescending = false;
+        private static DateTime _levitationStartTime;
+        private static DateTime _descendStartTime;
+        private static Vector3 _targetPosition;
+        private static float _floatingY = 0.0f;
+
+        private const float LEVITATION_HEIGHT = 5.0f;
+        private const int LEVITATION_DURATION_MS = 1000;
+        private const int DESCEND_DURATION_MS = 500;
 
         internal static void Work()
         {
-            if (!Config.TeleportMarkEnabled)
-            {
-                Stop();
-                return;
-            }
-
             if (_isRunning) return;
 
             _isRunning = true;
-            _cts = new CancellationTokenSource();
-
-            _task = Task.Run(async () =>
+            _workerThread = new Thread(() =>
             {
-                while (!_cts.Token.IsCancellationRequested)
+                while (_isRunning)
                 {
                     try
                     {
                         if (!Config.TeleportMarkEnabled)
                         {
-                            Stop();
-                            break;
-                        }
-
-                        if (Core.LocalPlayer == 0)
-                        {
-                            await Task.Delay(10, _cts.Token);
+                            _isTeleporting = false;
+                            _isLevitating = false;
+                            _isDescending = false;
+                            _floatingY = 0.0f;
+                            Thread.Sleep(10);
                             continue;
                         }
 
-                        // Get game facade
+                        // ===== GET GAME FACADE =====
                         if (_staticGameFacade == 0)
                         {
                             if (!InternalMemory.Read<uint>(Offsets.Il2Cpp + Offsets.InitBase, out var baseGameFacade))
                             {
-                                await Task.Delay(10, _cts.Token);
+                                Thread.Sleep(10);
                                 continue;
                             }
 
                             if (!InternalMemory.Read<uint>(baseGameFacade, out var gameFacade))
                             {
-                                await Task.Delay(10, _cts.Token);
+                                Thread.Sleep(10);
                                 continue;
                             }
 
                             if (!InternalMemory.Read<uint>(gameFacade + Offsets.StaticClass, out _staticGameFacade))
                             {
-                                await Task.Delay(10, _cts.Token);
+                                Thread.Sleep(10);
                                 continue;
                             }
                         }
 
-                        // Get current game
-                        if (!InternalMemory.Read<uint>(_staticGameFacade + 0x0, out _currentGame))
+                        // ===== READ MARKER POSITION =====
+                        if (!InternalMemory.Read<uint>(_staticGameFacade + 0x0, out var currentGame))
                         {
-                            await Task.Delay(10, _cts.Token);
+                            Thread.Sleep(10);
                             continue;
                         }
 
-                        // Get marker position
-                        Vector3 markPos = GetMarkerPosition();
-
-                        if (markPos == Vector3.Zero)
+                        if (!InternalMemory.Read<uint>(currentGame + 0x8, out uint UIInGameScene))
                         {
-                            await Task.Delay(10, _cts.Token);
+                            Thread.Sleep(10);
                             continue;
                         }
 
-                        // Teleport when mark position changes
-                        if (markPos != _lastMarkPos && !_isTeleporting)
+                        if (!InternalMemory.Read<uint>(UIInGameScene + 0x218, out uint m_BigMapCtrl))
                         {
-                            _lastMarkPos = markPos;
-                            _isTeleporting = true;
-                            await TeleportToPosition(markPos, _cts.Token);
-                            _isTeleporting = false;
+                            Thread.Sleep(10);
+                            continue;
                         }
 
-                        await Task.Delay(50, _cts.Token);
-                    }
-                    catch (OperationCanceledException) { break; }
-                    catch { await Task.Delay(100, _cts.Token); }
-                }
-            }, _cts.Token);
-        }
-
-        private static Vector3 GetMarkerPosition()
-        {
-            try
-            {
-                // Get UIInGameScene
-                if (!InternalMemory.Read<uint>(_currentGame + Offsets.m_UIScene, out uint UIInGameScene))
-                    return Vector3.Zero;
-
-                if (UIInGameScene == 0)
-                    return Vector3.Zero;
-
-                // Get BigMapCtrl
-                if (InternalMemory.Read<uint>(UIInGameScene + Offsets.m_BigMapCtrl, out uint m_BigMapCtrl) && m_BigMapCtrl != 0)
-                {
-                    // Read marker position
-                    if (InternalMemory.Read<Vector3>(m_BigMapCtrl + Offsets.m_pos, out Vector3 pos))
-                    {
-                        if (pos.X > -10000 && pos.X < 10000 && pos.Z > -10000 && pos.Z < 10000 && pos != Vector3.Zero)
+                        if (!InternalMemory.Read<uint>(m_BigMapCtrl + 0x54, out uint m_MapContentCtrl))
                         {
-                            return pos;
+                            Thread.Sleep(10);
+                            continue;
                         }
-                    }
-                }
 
-                // Alternative: Try MapContentCtrl
-                if (InternalMemory.Read<uint>(UIInGameScene + Offsets.m_MapContentCtrl, out uint mapContent) && mapContent != 0)
-                {
-                    if (InternalMemory.Read<uint>(mapContent + Offsets.m_LocalMapMarkController, out uint markCtrl) && markCtrl != 0)
-                    {
-                        if (InternalMemory.Read<Vector3>(markCtrl + Offsets.m_pos, out Vector3 pos2))
+                        if (!InternalMemory.Read<uint>(m_MapContentCtrl + 0x90, out uint m_LocalMapMarkController))
                         {
-                            if (pos2.X > -10000 && pos2.X < 10000 && pos2.Z > -10000 && pos2.Z < 10000 && pos2 != Vector3.Zero)
+                            Thread.Sleep(10);
+                            continue;
+                        }
+
+                        if (!InternalMemory.Read(m_LocalMapMarkController + 0x58, out Vector3 markPos))
+                        {
+                            Thread.Sleep(10);
+                            continue;
+                        }
+
+                        // ===== IF MARKER IS VALID, START TELEPORT =====
+                        if (markPos != Vector3.Zero)
+                        {
+                            if (!_isLevitating && !_isTeleporting && !_isDescending)
                             {
-                                return pos2;
+                                _targetPosition = markPos;
+                                _isLevitating = true;
+                                _isTeleporting = true;
+                                _levitationStartTime = DateTime.Now;
+                                _floatingY = 0.0f;
+                                Console.WriteLine($"[TeleportMark] Target set to: X={_targetPosition.X}, Y={_targetPosition.Y}, Z={_targetPosition.Z}");
+                            }
+                            else if (_isLevitating && _isTeleporting)
+                            {
+                                var elapsed = (DateTime.Now - _levitationStartTime).TotalMilliseconds;
+
+                                if (elapsed < LEVITATION_DURATION_MS)
+                                {
+                                    uint localPlayer = (uint)Core.LocalPlayer;
+                                    if (localPlayer == 0)
+                                    {
+                                        Thread.Sleep(10);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read<uint>(localPlayer + (uint)Bones.Root, out uint localRootBonePtr))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read<uint>(localRootBonePtr + 0x8, out uint localTransformValue))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read<uint>(localTransformValue + 0x8, out uint localTransformObjPtr))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read<uint>(localTransformObjPtr + 0x20, out uint localMatrixValue))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read(localMatrixValue + 0x60, out Vector3 currentPos))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (_floatingY == 0.0f)
+                                    {
+                                        _floatingY = _targetPosition.Y + LEVITATION_HEIGHT;
+                                    }
+
+                                    Vector3 newPos = new Vector3(
+                                        _targetPosition.X,
+                                        _floatingY,
+                                        _targetPosition.Z
+                                    );
+
+                                    InternalMemory.Write(localMatrixValue + 0x60, newPos);
+                                    Console.WriteLine($"[TeleportMark] Levitating to: X={newPos.X}, Y={newPos.Y}, Z={newPos.Z}");
+
+                                    Thread.Sleep(2);
+                                }
+                                else
+                                {
+                                    _isLevitating = false;
+                                    _isTeleporting = false;
+                                    _isDescending = true;
+                                    _descendStartTime = DateTime.Now;
+                                    Console.WriteLine("[TeleportMark] Levitation complete, starting descent");
+                                }
+                            }
+                            else if (_isDescending)
+                            {
+                                var elapsed = (DateTime.Now - _descendStartTime).TotalMilliseconds;
+
+                                if (elapsed < DESCEND_DURATION_MS)
+                                {
+                                    uint localPlayer = (uint)Core.LocalPlayer;
+                                    if (localPlayer == 0)
+                                    {
+                                        Thread.Sleep(10);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read<uint>(localPlayer + (uint)Bones.Root, out uint localRootBonePtr))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read<uint>(localRootBonePtr + 0x8, out uint localTransformValue))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read<uint>(localTransformValue + 0x8, out uint localTransformObjPtr))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read<uint>(localTransformObjPtr + 0x20, out uint localMatrixValue))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    if (!InternalMemory.Read(localMatrixValue + 0x60, out Vector3 currentPos))
+                                    {
+                                        Thread.Sleep(2);
+                                        continue;
+                                    }
+
+                                    float progress = (float)elapsed / DESCEND_DURATION_MS;
+                                    float currentY = _targetPosition.Y + (_floatingY - _targetPosition.Y) * (1 - progress);
+
+                                    Vector3 descendPos = new Vector3(
+                                        _targetPosition.X,
+                                        currentY,
+                                        _targetPosition.Z
+                                    );
+
+                                    InternalMemory.Write(localMatrixValue + 0x60, descendPos);
+                                    Console.WriteLine($"[TeleportMark] Descending to: X={descendPos.X}, Y={descendPos.Y}, Z={descendPos.Z}");
+
+                                    Thread.Sleep(2);
+                                }
+                                else
+                                {
+                                    _isDescending = false;
+                                    _floatingY = 0.0f;
+                                    Console.WriteLine("[TeleportMark] Teleport complete!");
+                                    Thread.Sleep(10);
+                                }
                             }
                         }
+                        else
+                        {
+                            if (_isLevitating || _isTeleporting || _isDescending)
+                            {
+                                _isTeleporting = false;
+                                _isLevitating = false;
+                                _isDescending = false;
+                                _floatingY = 0.0f;
+                            }
+                            Thread.Sleep(10);
+                            continue;
+                        }
+
+                        Thread.Sleep(5);
                     }
-                }
-            }
-            catch { }
-
-            return Vector3.Zero;
-        }
-
-        private static async Task TeleportToPosition(Vector3 targetPos, CancellationToken token)
-        {
-            try
-            {
-                ulong localPlayer = Core.LocalPlayer;
-                if (localPlayer == 0) return;
-
-                // FIX: Cast Bones.Root to uint
-                if (!InternalMemory.Read<uint>(localPlayer + (uint)Bones.Root, out uint rootPtr) || rootPtr == 0) return;
-                if (!InternalMemory.Read<uint>(rootPtr + 0x8, out uint t1) || t1 == 0) return;
-                if (!InternalMemory.Read<uint>(t1 + 0x8, out uint t2) || t2 == 0) return;
-                if (!InternalMemory.Read<uint>(t2 + 0x20, out uint matrixPtr) || matrixPtr == 0) return;
-
-                // Teleport
-                Vector3 flyUpPos = new Vector3(targetPos.X, targetPos.Y + 10f, targetPos.Z);
-
-                // Fly up
-                for (int i = 0; i < 5; i++)
-                {
-                    InternalMemory.Write<Vector3>(matrixPtr + Offsets.setposition, flyUpPos);
-                }
-                await Task.Delay(50, token);
-
-                // Teleport to target
-                for (int i = 0; i < 10; i++)
-                {
-                    InternalMemory.Write<Vector3>(matrixPtr + Offsets.setposition, targetPos);
-                }
-
-                // Zero out velocity
-                if (InternalMemory.Read<uint>(localPlayer + Offsets.Player_Data, out uint playerData) && playerData != 0)
-                {
-                    InternalMemory.Write<Vector3>(playerData + 0x1A0, Vector3.Zero);
-                    InternalMemory.Write<Vector3>(playerData + 0x1B0, Vector3.Zero);
-                    InternalMemory.Write<Vector3>(playerData + 0x1C0, Vector3.Zero);
-                }
-
-                // Set grounded
-                if (InternalMemory.Read<uint>(localPlayer + Offsets.ShadowState, out uint shadowBase) && shadowBase != 0)
-                {
-                    InternalMemory.Write<byte>(shadowBase + 0x200, 1);
-                }
-
-                await Task.Delay(50, token);
-            }
-            catch { }
-        }
-
-        internal static void ResetState()
-        {
-            try
-            {
-                _isTeleporting = false;
-                _lastMarkPos = Vector3.Zero;
-                _staticGameFacade = 0;
-                _currentGame = 0;
-
-                if (Core.LocalPlayer != 0)
-                {
-                    if (InternalMemory.Read<uint>(Core.LocalPlayer + Offsets.Player_Data, out uint playerData) && playerData != 0)
+                    catch (Exception ex)
                     {
-                        InternalMemory.Write<Vector3>(playerData + 0x1A0, Vector3.Zero);
-                        InternalMemory.Write<Vector3>(playerData + 0x1B0, Vector3.Zero);
-                        InternalMemory.Write<Vector3>(playerData + 0x1C0, Vector3.Zero);
-                    }
-
-                    if (InternalMemory.Read<uint>(Core.LocalPlayer + Offsets.ShadowState, out uint shadowBase) && shadowBase != 0)
-                    {
-                        InternalMemory.Write<byte>(shadowBase + 0x200, 1);
+                        Console.WriteLine($"[TeleportMark] Error: {ex.Message}");
+                        Thread.Sleep(10);
                     }
                 }
-            }
-            catch { }
+            });
+            _workerThread.IsBackground = true;
+            _workerThread.Start();
         }
 
         internal static void Stop()
         {
             _isRunning = false;
-            ResetState();
+            _staticGameFacade = 0;
+            _isTeleporting = false;
+            _isLevitating = false;
+            _isDescending = false;
+            _floatingY = 0.0f;
+            Config.TeleportMarkEnabled = false;
 
-            try { _cts?.Cancel(); _cts?.Dispose(); _cts = null; } catch { }
+            if (_workerThread != null && _workerThread.IsAlive)
+            {
+                _workerThread.Join(1000);
+            }
+        }
+
+        internal static void ResetState()
+        {
+            _isTeleporting = false;
+            _isLevitating = false;
+            _isDescending = false;
+            _floatingY = 0.0f;
+            _targetPosition = Vector3.Zero;
+            Console.WriteLine("[TeleportMark] State reset");
+        }
+
+        internal static bool IsRunning()
+        {
+            return _isRunning;
         }
     }
 }
