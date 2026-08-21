@@ -1140,8 +1140,9 @@ namespace AotForms
                     {
                         try
                         {
-                            var entities = Core.Entities;
-                            if (entities != null) entities.Clear();
+                            // ===== FULL REFRESH (Matches your old working code) =====
+                            Core.Entities = new();           // ← Reset entities
+                            InternalMemory.Cache = new();    // ← Clear cache (FIXED!)
                         }
                         catch { }
                         try { Thread.Sleep(4000); }
@@ -1169,6 +1170,7 @@ namespace AotForms
             }
             SetStatus("Auto Refresh Stopped", Color.FromArgb(255, 150, 150));
         }
+
 
         // ===== TOGGLE MENU VISIBILITY =====
         private bool menuVisible = true;
