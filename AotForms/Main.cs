@@ -85,7 +85,7 @@ namespace AotForms
             "Esp Box",
             "Esp Corner Box",
             "Esp Distance",
-            "Esp Name",        
+            "Esp Name",
             "Esp Health",
             "Esp Fill",
             "Esp Streak",
@@ -204,14 +204,12 @@ namespace AotForms
                 aimChecked[1] = !aimChecked[1];
                 ApplyAimOption(1);
             }
-
-            else if (index == 7)  
+            else if (index == 7)
             {
-                miscChecked[5] = !miscChecked[5]; 
+                miscChecked[5] = !miscChecked[5];
                 ApplyMiscOption(5);
             }
-
-            else if (index == 8)  
+            else if (index == 8)
             {
                 ToggleMenuVisibility();
             }
@@ -666,6 +664,7 @@ namespace AotForms
 
             if (x >= 80 && x <= 170 && y >= 110 && y <= 128)
             {
+                StopAllThreads();
                 Close();
                 return;
             }
@@ -698,6 +697,93 @@ namespace AotForms
         private bool IsOptionHit(int x, int y, int optionY)
         {
             return x >= 75 && x <= 250 && y >= optionY - 2 && y <= optionY + CheckboxSize + 2;
+        }
+
+        // ===== STOP ALL THREADS =====
+        private void StopAllThreads()
+        {
+            // Stop Silent Aim
+            if (Config.SilentAim)
+            {
+                SilentAim2.Stop();
+                Config.SilentAim = false;
+                aimChecked[0] = false;
+            }
+
+            // Stop AimRage
+            if (Config.AimBotRage)
+            {
+                AimRage.Stop();
+                Config.AimBotRage = false;
+                aimChecked[2] = false;
+            }
+
+            // Stop Enemy Pull
+            if (Config.teliv2)
+            {
+                AotForms.teliv2.Stop();
+                Config.teliv2 = false;
+                aimChecked[1] = false;
+            }
+
+            // Stop Spawn Break
+            if (Config.teliportwall)
+            {
+                Client.Teleportwall.Stop();
+                Config.teliportwall = false;
+                miscChecked[0] = false;
+            }
+
+            // Stop Speed Boost
+            if (Config.speedint)
+            {
+                SpeedHack.Stop();
+                Config.speedint = false;
+                miscChecked[1] = false;
+            }
+
+            // Stop Dive Kill
+            if (Config.undergroundkill)
+            {
+                Client.undergroundkill.Stop();
+                Config.undergroundkill = false;
+                miscChecked[2] = false;
+            }
+
+            // Stop Flip Enemy
+            if (Config.FlipEnemyUpsideDown)
+            {
+                AotForms.FlipEnemy.Stop();
+                Config.FlipEnemyUpsideDown = false;
+                miscChecked[3] = false;
+            }
+
+            // Stop Climb Up
+            if (Config.ClimbUpEnabled)
+            {
+                CLIMBUP.Stop();
+                Config.ClimbUpEnabled = false;
+                miscChecked[4] = false;
+            }
+
+            // Stop Teleport Mark
+            if (Config.TeleportMarkEnabled)
+            {
+                TeleportMark.Stop();
+                Config.TeleportMarkEnabled = false;
+                miscChecked[5] = false;
+            }
+
+            // Stop Auto Refresh
+            StopAutoRefresh();
+
+            // Stop Game Timer
+            StopGameTimer();
+
+            // Invalidate to update UI
+            Invalidate();
+
+            // Any other threads will stop when the form closes
         }
 
         // ===== GAME TIMER =====
@@ -1171,7 +1257,6 @@ namespace AotForms
             SetStatus("Auto Refresh Stopped", Color.FromArgb(255, 150, 150));
         }
 
-
         // ===== TOGGLE MENU VISIBILITY =====
         private bool menuVisible = true;
 
@@ -1215,7 +1300,7 @@ namespace AotForms
             {
                 if (assignedKeys[i] != Keys.None && assignedKeys[i] == e.KeyCode)
                 {
-                    // If it's the Hide Menu key (index 7), toggle menu visibility
+                    // If it's the Hide Menu key (index 8), toggle menu visibility
                     if (i == 8)
                     {
                         ToggleMenuVisibility();
@@ -1248,9 +1333,8 @@ namespace AotForms
         // ===== FORM EVENTS =====
         private void Main_FormClosed(object sender, FormClosedEventArgs e)
         {
+            StopAllThreads();
             UnregisterAllHotkeys();
-            StopAutoRefresh();
-            StopGameTimer();
 
             if (whitelistTimer != null)
             {

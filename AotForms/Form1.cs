@@ -418,9 +418,8 @@ namespace AotForms
                 var esp = new ESP();
                 await esp.Start();
 
-                new Thread(Data.Work) { IsBackground = true }.Start();
-       
-
+                // ===== Start Background Threads =====
+                StartBackgroundThreads();
 
                 Main ML = new Main(mainHandle);
                 ML.Show();
@@ -429,6 +428,48 @@ namespace AotForms
             catch (Exception ex)
             {
                 MessageBox.Show("Error starting cheat: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void StartBackgroundThreads()
+        {
+            // Data worker thread
+            new Thread(Data.Work)
+            {
+                IsBackground = true,
+                Priority = ThreadPriority.Normal,
+                Name = "DataWorker"
+            }.Start();
+
+            if (Config.SilentAim)
+            {
+                new Thread(() => {
+                    Thread.Sleep(100);
+                    SilentAim2.Start();
+                    while (Config.SilentAim)
+                        Thread.Sleep(1000);
+                })
+                {
+                    IsBackground = true,
+                    Priority = ThreadPriority.BelowNormal,
+                    Name = "SilentAimMonitor"
+                }.Start();
+            }
+
+            // AimRage
+            if (Config.enableAimBotV1)
+            {
+                new Thread(() => {
+                    Thread.Sleep(100);
+                    AimRage.Start();
+                    while (Config.enableAimBotV1)
+                        Thread.Sleep(1000);
+                })
+                {
+                    IsBackground = true,
+                    Priority = ThreadPriority.BelowNormal,
+                    Name = "AimRageMonitor"
+                }.Start();
             }
         }
 

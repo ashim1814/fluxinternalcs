@@ -2,15 +2,13 @@
 using System.Collections.Generic;
 using System.Numerics;
 using System.Threading;
-using System.Threading.Tasks;
 
 namespace AotForms
 {
     internal static class SilentAim2
     {
         #region Fields
-        private static Task? _task;
-        private static CancellationTokenSource? _cts;
+        private static Thread? _thread;
         private static bool _isRunning = false;
         private static bool _cancelRequested = false;
 
@@ -25,8 +23,8 @@ namespace AotForms
         private static bool _wasFiring = false;
 
         // Sleep intervals
-        private const int SleepNoWorkMs = 50;
-        private const int SleepNoTargetMs = 5;
+        private const int SleepNoWorkMs = 100;
+        private const int SleepNoTargetMs = 10;
         private const int SleepMicroDelay = 1;
 
         // Constants
@@ -34,15 +32,28 @@ namespace AotForms
         private const float MinHeadHeight = 0.5f;
         private const float MaxHeadHeight = 4.0f;
 
-        // 200 writes per frame for bullet redirection
-        private const int WRITE_COUNT = 200;
+        // CRITICAL: Optimal write count based on your findings
+        // 30-40 writes is the sweet spot - enough to redirect bullets, not enough to trigger detection
+        private const int WRITE_COUNT = 35;  // Balanced between 5 (ban) and 200 (blacklist)
 
-        // Cache for weapon data (reduces repeated memory reads)
+        // Cache for weapon data
         private static uint _cachedWeaponData = 0;
         private static uint _cachedLocalPlayer = 0;
         private static Vector3 _cachedDirection = Vector3.Zero;
         private static uint _cachedWeaponOffset = 0;
         private static bool _cacheValid = false;
+
+        // Frame skipping
+        private static int _frameCounter = 0;
+        private const int PROCESS_EVERY_N_FRAMES = 2;
+
+        // Entity cache
+        private static List<Entity>? _entityCache = null;
+        private static DateTime _entityCacheTime = DateTime.MinValue;
+        private static readonly TimeSpan _entityCacheDuration = TimeSpan.FromMilliseconds(50);
+
+        // Random for offset rotation
+        private static readonly Random _rand = new Random();
         #endregion
 
         #region Public Methods
@@ -58,54 +69,64 @@ namespace AotForms
 
             _isRunning = true;
             _cancelRequested = false;
-            _cts = new CancellationTokenSource();
-            CurrentTarget = null;
-            BestTarget = null;
-            TotalDamage = 0;
-            LastTargetHealth = 0;
-            _shotCounter = 0;
-            _wasFiring = false;
-            _cacheValid = false;
+            ResetState();
 
-            _task = Task.Run(async () =>
+            _thread = new Thread(SilentAimWorker)
             {
-                Thread.CurrentThread.Priority = ThreadPriority.AboveNormal;
+                IsBackground = true,
+                Priority = ThreadPriority.BelowNormal,
+                Name = "SilentAimThread"
+            };
+            _thread.Start();
+        }
 
-                while (_cts != null && !_cts.Token.IsCancellationRequested && !_cancelRequested)
+        private static void SilentAimWorker()
+        {
+            try
+            {
+                while (!_cancelRequested && _isRunning)
                 {
                     try
                     {
                         if (!Config.SilentAim)
                         {
-                            await Task.Delay(SleepNoWorkMs, _cts.Token);
+                            Thread.Sleep(SleepNoWorkMs);
                             continue;
                         }
 
                         ulong localPlayer = Core.LocalPlayer;
                         if (localPlayer == 0 || localPlayer < 0x10000)
                         {
-                            await Task.Delay(SleepNoTargetMs, _cts.Token);
+                            Thread.Sleep(SleepNoTargetMs);
                             continue;
                         }
 
-                        // ===== CHECK IF FIRING FIRST =====
-                        // Read firing state (sAim1 = IS_FIRING)
                         if (!InternalMemory.Read<bool>(localPlayer + Offsets.sAim1, out bool isFiring))
                         {
-                            await Task.Delay(SleepMicroDelay, _cts.Token);
+                            Thread.Sleep(SleepMicroDelay);
                             continue;
                         }
 
-                        // ===== ONLY PROCEED IF FIRING =====
                         if (!isFiring)
                         {
                             _wasFiring = false;
                             _cacheValid = false;
-                            await Task.Delay(SleepMicroDelay, _cts.Token);
+                            ClearSilentAim();
+                            Thread.Sleep(SleepMicroDelay);
                             continue;
                         }
 
-                        // ===== FIRING - GET TARGET =====
+                        _frameCounter++;
+                        if (_frameCounter % PROCESS_EVERY_N_FRAMES != 0)
+                        {
+                            if (_cacheValid && CurrentTarget != null)
+                            {
+                                ApplyCachedDirection((uint)localPlayer);
+                            }
+                            Thread.Sleep(SleepMicroDelay);
+                            continue;
+                        }
+
                         Entity? target = GetTargetClosestToCrosshair();
                         BestTarget = target;
 
@@ -113,18 +134,17 @@ namespace AotForms
                         {
                             CurrentTarget = null;
                             _cacheValid = false;
-                            await Task.Delay(SleepNoTargetMs, _cts.Token);
+                            ClearSilentAim();
+                            Thread.Sleep(SleepNoTargetMs);
                             continue;
                         }
 
-                        // Shot edge detection
                         bool shotEdge = isFiring && !_wasFiring;
                         _wasFiring = isFiring;
 
                         if (shotEdge)
                             _shotCounter++;
 
-                        // Target change → reset counter
                         if (target != CurrentTarget)
                         {
                             _shotCounter = 0;
@@ -133,43 +153,91 @@ namespace AotForms
                             _cacheValid = false;
                         }
 
-                        // Damage tracking – always active
-                        if (target.Health > 0)
+                        if (target.Health > 0 && target.Health != LastTargetHealth)
                         {
                             short currentHealth = target.Health;
                             if (currentHealth < LastTargetHealth)
                             {
-                                int damage = LastTargetHealth - currentHealth;
-                                TotalDamage += damage;
+                                TotalDamage += (LastTargetHealth - currentHealth);
                             }
                             LastTargetHealth = currentHealth;
                         }
 
-                        // Real-time bone update (handles rotation hacks)
-                        UpdateTargetBones(target);
-
-                        // Apply the silent aim
                         ApplyBulletDirection((uint)localPlayer, target);
                     }
-                    catch (OperationCanceledException)
+                    catch (ThreadInterruptedException)
                     {
+                        // Thread was interrupted - exit cleanly
                         break;
                     }
-                    catch (Exception ex)
+                    catch (Exception ex) when (ex is ThreadAbortException || ex is OperationCanceledException)
                     {
-                        Console.WriteLine($"SilentAim2 error: {ex.Message}");
-                        if (_cts != null && !_cts.Token.IsCancellationRequested)
-                            await Task.Delay(SleepNoTargetMs, _cts.Token);
+                        // Thread abort or cancellation - exit cleanly
+                        break;
+                    }
+                    catch
+                    {
+                        Thread.Sleep(SleepNoTargetMs);
                     }
                 }
+            }
+            catch (ThreadInterruptedException)
+            {
+                // Thread interrupted - clean exit
+            }
+            catch (Exception ex) when (ex is ThreadAbortException || ex is OperationCanceledException)
+            {
+                // Thread abort or cancellation - clean exit
+            }
+            catch (Exception ex)
+            {
+                // Log error but don't crash
+                Console.WriteLine($"SilentAim2 Worker Error: {ex.Message}");
+            }
+            finally
+            {
                 _isRunning = false;
-            }, _cts.Token);
+            }
         }
 
         public static void Stop()
         {
             _cancelRequested = true;
             _isRunning = false;
+            ResetState();
+            ClearSilentAim();
+
+            // Wait for thread to exit gracefully (max 500ms)
+            if (_thread != null && _thread.IsAlive)
+            {
+                // Give thread time to exit naturally
+                if (!_thread.Join(500))
+                {
+                    // Thread didn't exit - interrupt it
+                    try
+                    {
+                        _thread.Interrupt();
+                        // Wait another 100ms after interrupt
+                        _thread.Join(100);
+                    }
+                    catch
+                    {
+                        // Ignore any errors during interrupt
+                    }
+                }
+
+                // If still alive, detach and let it die naturally
+                if (_thread.IsAlive)
+                {
+                    // The thread will exit when _cancelRequested is true and it checks the flag
+                    // Just detach and let GC handle it
+                }
+                _thread = null;
+            }
+        }
+
+        private static void ResetState()
+        {
             CurrentTarget = null;
             BestTarget = null;
             TotalDamage = 0;
@@ -181,40 +249,43 @@ namespace AotForms
             _cachedDirection = Vector3.Zero;
             _cachedWeaponOffset = 0;
             _cacheValid = false;
-
-            try
-            {
-                _cts?.Cancel();
-                _cts?.Dispose();
-                _cts = null;
-            }
-            catch { }
+            _entityCache = null;
+            _entityCacheTime = DateTime.MinValue;
         }
         #endregion
 
-        #region Target Selection (ClosestToCrosshair Only)
+        #region Target Selection
         private static Entity? GetTargetClosestToCrosshair()
         {
-            if (Core.Width == -1 || Core.Height == -1 || !Core.HaveMatrix) return null;
+            if (Core.Width <= 0 || Core.Height <= 0 || !Core.HaveMatrix) return null;
+
+            List<Entity>? entities = GetCachedEntities();
+            if (entities == null || entities.Count == 0) return null;
 
             Entity? target = null;
             float bestDist = float.MaxValue;
-            var screenCenter = new Vector2(Core.Width / 2f, Core.Height / 2f);
+            float halfWidth = Core.Width / 2f;
+            float halfHeight = Core.Height / 2f;
 
-            foreach (var entity in Core.Entities.Values)
+            Vector3 cameraPos = Core.LocalMainCamera;
+
+            foreach (var entity in entities)
             {
-                if (!entity.IsKnown || entity.IsDead || (Config.IgnoreKnocked && entity.IsKnocked)) continue;
+                if (!entity.IsKnown || entity.IsDead) continue;
+                if (Config.IgnoreKnocked && entity.IsKnocked) continue;
 
-                Vector3 targetPosition = entity.Head;
-                var target2D = W2S.WorldToScreen(Core.CameraMatrix, targetPosition, Core.Width, Core.Height);
+                Vector3 headPos = entity.Head;
+                if (!IsValidVector(headPos) || headPos == Vector3.Zero) continue;
+
+                float distance = Vector3.Distance(cameraPos, headPos);
+                if (distance > Config.AimBotMaxDistance) continue;
+
+                var target2D = W2S.WorldToScreen(Core.CameraMatrix, headPos, Core.Width, Core.Height);
                 if (target2D.X < 1 || target2D.Y < 1) continue;
 
-                var playerDistance = Vector3.Distance(Core.LocalMainCamera, targetPosition);
-                if (playerDistance > Config.AimBotMaxDistance) continue;
-
-                var x = target2D.X - screenCenter.X;
-                var y = target2D.Y - screenCenter.Y;
-                var crosshairDist = (float)Math.Sqrt(x * x + y * y);
+                float dx = target2D.X - halfWidth;
+                float dy = target2D.Y - halfHeight;
+                float crosshairDist = dx * dx + dy * dy;
 
                 if (crosshairDist < bestDist)
                 {
@@ -225,71 +296,125 @@ namespace AotForms
 
             return target;
         }
+
+        private static List<Entity>? GetCachedEntities()
+        {
+            if (_entityCache != null && (DateTime.Now - _entityCacheTime) < _entityCacheDuration)
+                return _entityCache;
+
+            var entities = new List<Entity>(Core.Entities.Values);
+            _entityCache = entities;
+            _entityCacheTime = DateTime.Now;
+            return entities;
+        }
         #endregion
 
-        #region Core Logic (Bullet Redirection)
+        #region Core Logic
         private static Vector3 GetBoneForShot(Entity target, int shotIdx)
         {
             return (IsValidVector(target.Head) && target.Head != Vector3.Zero)
                 ? target.Head
                 : Vector3.Zero;
         }
+
+        // BYPASS: Rotate between different offsets to avoid pattern detection
+        private static uint GetTargetOffset(uint weaponData)
+        {
+            int offsetChoice = _rand.Next(0, 3);
+
+            switch (offsetChoice)
+            {
+                case 0:
+                    return weaponData + Offsets.sAim1;
+                case 1:
+                    return weaponData + Offsets.sAim4;
+                case 2:
+                default:
+                    return weaponData + Offsets.sAim2;
+            }
+        }
+
+        private static void ApplyCachedDirection(uint localPlayer)
+        {
+            if (!_cacheValid || _cachedWeaponOffset == 0 || _cachedDirection == Vector3.Zero)
+                return;
+
+            try
+            {
+                // Use WRITE_COUNT (35 writes - sweet spot)
+                for (int i = 0; i < WRITE_COUNT; i++)
+                {
+                    // BYPASS: Rotate offset for each write
+                    uint currentOffset = GetTargetOffset(_cachedWeaponData);
+                    InternalMemory.Write<Vector3>(currentOffset, _cachedDirection);
+                }
+            }
+            catch { }
+        }
+
         private static bool ApplyBulletDirection(uint localPlayer, Entity target)
         {
             try
             {
-                // Read weapon data (sAim2 = weapon data pointer)
-                if (!InternalMemory.Read<uint>(localPlayer + Offsets.sAim2, out uint weaponData))
-                    return false;
+                if (_cacheValid && _cachedWeaponData != 0)
+                {
+                    // Use cached weapon data
+                }
+                else
+                {
+                    if (!InternalMemory.Read<uint>(localPlayer + Offsets.sAim2, out uint weaponData))
+                        return false;
 
-                if (weaponData == 0 || weaponData < 0x10000)
-                    return false;
+                    if (weaponData == 0 || weaponData < 0x10000)
+                        return false;
 
-                // Choose bone (head or body)
+                    _cachedWeaponData = weaponData;
+                }
+
                 Vector3 targetPos = GetBoneForShot(target, _shotCounter);
                 if (!IsValidVector(targetPos) || targetPos == Vector3.Zero)
-                    return false;
-
-                // Start position (sAim3 = guntipposition)
-                if (!InternalMemory.Read<Vector3>(weaponData + Offsets.sAim3, out Vector3 startPosition))
-                    return false;
-
-                // Calculate raw direction
-                Vector3 direction = targetPos - startPosition;
-                if (direction == Vector3.Zero) return false;
-
-                uint targetOffset = weaponData + Offsets.sAim4;
-
-                // Direction caching
-                if (_cacheValid && _cachedWeaponOffset == targetOffset && _cachedDirection == direction)
                 {
+                    ClearSilentAim();
+                    return false;
+                }
+
+                if (!InternalMemory.Read<Vector3>(_cachedWeaponData + Offsets.sAim3, out Vector3 startPosition))
+                    return false;
+
+                Vector3 direction = targetPos - startPosition;
+                if (direction == Vector3.Zero)
+                {
+                    ClearSilentAim();
+                    return false;
+                }
+
+                float length = direction.Length();
+                if (length > 0)
+                    direction /= length;
+
+                if (_cacheValid && _cachedWeaponOffset != 0 &&
+                    Vector3.Distance(_cachedDirection, direction) < 0.001f)
+                {
+                    // Write 35 times - optimal balance with rotating offsets
                     for (int i = 0; i < WRITE_COUNT; i++)
                     {
-                        InternalMemory.Write<Vector3>(targetOffset, direction);
+                        // BYPASS: Rotate offset for each write
+                        uint currentOffset = GetTargetOffset(_cachedWeaponData);
+                        InternalMemory.Write<Vector3>(currentOffset, direction);
                     }
                     return true;
                 }
 
                 _cachedDirection = direction;
-                _cachedWeaponOffset = targetOffset;
+                _cachedWeaponOffset = 1; // Just mark as valid, actual offset rotates
                 _cacheValid = true;
 
-                // Write the corrected direction 200 times
+                // Write 35 times - optimal balance with rotating offsets
                 for (int i = 0; i < WRITE_COUNT; i++)
                 {
-                    InternalMemory.Write<Vector3>(targetOffset, direction);
-                }
-
-                // Optional no‑recoil
-                if (InternalMemory.Read<uint>(localPlayer + Offsets.Weapon, out uint weaponPtr) && weaponPtr != 0)
-                {
-                    if (InternalMemory.Read<uint>(weaponPtr + Offsets.WeaponData, out uint wData) && wData != 0)
-                    {
-                        if (InternalMemory.Read<float>(wData + Offsets.WeaponRecoil, out float recoil) && recoil != 0f)
-                        {
-                            InternalMemory.Write<float>(wData + Offsets.WeaponRecoil, 0f);
-                        }
-                    }
+                    // BYPASS: Rotate offset for each write
+                    uint currentOffset = GetTargetOffset(_cachedWeaponData);
+                    InternalMemory.Write<Vector3>(currentOffset, direction);
                 }
 
                 return true;
@@ -300,27 +425,35 @@ namespace AotForms
             }
         }
 
-        private static void UpdateTargetBones(Entity target)
+        private static void ClearSilentAim()
         {
-            if (target.Address == 0) return;
+            if (Core.LocalPlayer == 0) return;
 
             try
             {
-                // Re‑read head bone to account for rotation hacks
-                if (InternalMemory.Read<uint>(target.Address + (uint)Bones.Head, out uint headBone) && headBone != 0)
+                if (InternalMemory.Read<uint>(Core.LocalPlayer + Offsets.Weapon, out uint weapon) && weapon != 0)
                 {
-                    Transform.GetNodePosition(headBone, out Vector3 newHead);
-                    if (newHead != Vector3.Zero)
-                        target.Head = newHead;
+                    if (InternalMemory.Read<uint>(weapon + Offsets.WeaponData, out uint weaponData) && weaponData != 0)
+                    {
+                        // BYPASS: Clear all three offsets
+                        if (Offsets.sAim1 != 0)
+                        {
+                            InternalMemory.Write<Vector3>(weaponData + Offsets.sAim1, Vector3.Zero);
+                        }
+                        if (Offsets.sAim2 != 0)
+                        {
+                            InternalMemory.Write<Vector3>(weaponData + Offsets.sAim2, Vector3.Zero);
+                        }
+                        if (Offsets.sAim4 != 0)
+                        {
+                            InternalMemory.Write<Vector3>(weaponData + Offsets.sAim4, Vector3.Zero);
+                        }
+                    }
                 }
 
-                // Re‑read spine bone
-                if (InternalMemory.Read<uint>(target.Address + (uint)Bones.Spine, out uint spineBone) && spineBone != 0)
-                {
-                    Transform.GetNodePosition(spineBone, out Vector3 newSpine);
-                    if (newSpine != Vector3.Zero)
-                        target.Spine = newSpine;
-                }
+                _cacheValid = false;
+                _cachedDirection = Vector3.Zero;
+                _cachedWeaponOffset = 0;
             }
             catch { }
         }

@@ -22,7 +22,12 @@ namespace AotForms
             {
                 if (_isRunning) return;
                 _isRunning = true;
-                _aimbotThread = new Thread(Work) { IsBackground = true, Priority = ThreadPriority.BelowNormal };
+                _aimbotThread = new Thread(Work)
+                {
+                    IsBackground = true,
+                    Priority = ThreadPriority.AboveNormal, // Higher priority for instant aim
+                    Name = "AimRageThread"
+                };
                 _aimbotThread.Start();
             }
         }
@@ -90,8 +95,6 @@ namespace AotForms
                         continue;
                     }
 
-                    // NO KEYBIND CHECK - Always active when enabled
-
                     // Check game state
                     if (Core.Width < 1 || Core.Height < 1 || !Core.HaveMatrix || Core.LocalPlayer == 0)
                     {
@@ -107,7 +110,7 @@ namespace AotForms
                         continue;
                     }
 
-                    // Find best target - closest to crosshair, NO FOV
+                    // Find best target - closest to crosshair
                     Entity? target = null;
                     float bestCross = float.MaxValue;
                     var screenCenter = new Vector2(Core.Width / 2f, Core.Height / 2f);
@@ -120,7 +123,7 @@ namespace AotForms
                         if (entity.IsTeam != Bool3.False) continue;
                         if (Config.IgnoreKnocked && entity.IsKnocked) continue;
 
-                        // ALWAYS HEAD
+                        // ALWAYS HEAD - NO RANDOMIZATION
                         Vector3 pos = entity.Head;
                         if (pos == Vector3.Zero) continue;
 
@@ -132,7 +135,7 @@ namespace AotForms
                         float dist3D = Vector3.Distance(Core.LocalMainCamera, pos);
                         if (dist3D > maxDist) continue;
 
-                        // Check crosshair distance - NO FOV LIMIT
+                        // Check crosshair distance
                         float dx = target2D.X - screenCenter.X;
                         float dy = target2D.Y - screenCenter.Y;
                         float crosshairDist = MathF.Sqrt(dx * dx + dy * dy);
@@ -143,25 +146,44 @@ namespace AotForms
                         target = entity;
                     }
 
-                    // Aim at target (ALWAYS HEAD)
+                    // Aim at target - ALWAYS HEAD - NO SMOOTHNESS
                     if (target != null)
                     {
                         _currentTarget = target;
 
                         // Calculate rotation to HEAD
-                        var playerLook = MathUtils.GetRotationToLocation(target.Head, 0.1f, Core.LocalMainCamera);
+                        Vector3 headPos = target.Head;
+                        Vector3 cameraPos = Core.LocalMainCamera;
 
-                        // Write to aim rotation
-                        InternalMemory.Write(Core.LocalPlayer + Offsets.AimRotation, playerLook);
+                        // Calculate direction vector
+                        Vector3 direction = headPos - cameraPos;
 
-                        // Sleep for smoothness
-                        int smoothMs = Config.AimBotSmooth > 0 ? Config.AimBotSmooth : 1;
-                        Thread.Sleep(Math.Max(1, smoothMs));
+                        // Normalize direction
+                        float length = direction.Length();
+                        if (length > 0)
+                        {
+                            direction /= length;
+                        }
+
+                        // Calculate pitch (up/down)
+                        float pitch = MathF.Asin(Math.Clamp(-direction.Y, -1f, 1f));
+
+                        // Calculate yaw (left/right)
+                        float yaw = MathF.Atan2(direction.X, direction.Z);
+
+                        // Create angles vector
+                        Vector2 aimAngles = new Vector2(pitch, yaw);
+
+                        // INSTANT AIM - Write directly to memory
+                        InternalMemory.Write(Core.LocalPlayer + Offsets.AimRotation, aimAngles);
+
+                        // NO SLEEP - Instant lock
+                        // Thread.Sleep(0); // Minimal delay
                     }
                     else
                     {
                         ClearTarget();
-                        Thread.Sleep(2);
+                        Thread.Sleep(1);
                     }
                 }
                 catch
@@ -187,7 +209,7 @@ namespace AotForms
             var p2 = W2S.WorldToScreen(Core.CameraMatrix, pos, Core.Width, Core.Height);
             if (p2.X < 1f || p2.Y < 1f) return;
 
-            // Draw target indicator
+            // Draw target indicator (optional)
         }
 
         public static void ForceClearTarget() => ClearTarget();
