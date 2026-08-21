@@ -87,6 +87,7 @@
         internal static uint FixedDeltaTime = 0x24;
         internal static uint ShadowState = 0x18B8;
         internal static uint setposition = 0x60;
+        internal static uint SimulationTimer =0x20;
 
         // UI/Map
         internal static uint m_UIScene = 0x8;

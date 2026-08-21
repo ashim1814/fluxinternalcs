@@ -557,9 +557,10 @@ namespace AotForms
             int startY = 60 + 16; // Below Silent Aim row
             int dropdownWidth = 70;
             int dropdownX = 190;
+            int optionHeight = 14;
 
             // Draw dropdown background
-            Rectangle dropdownRect = new Rectangle(dropdownX, startY - 2, dropdownWidth, modeOptions.Length * 14 + 2);
+            Rectangle dropdownRect = new Rectangle(dropdownX, startY - 2, dropdownWidth, modeOptions.Length * optionHeight + 2);
             using (GraphicsPath shape = RoundedRect(dropdownRect, 3))
             using (Brush fill = new SolidBrush(Color.FromArgb(30, 30, 38)))
             using (Pen outline = new Pen(Color.FromArgb(75, 75, 85), 0.8f))
@@ -571,19 +572,20 @@ namespace AotForms
             // Draw each option
             for (int i = 0; i < modeOptions.Length; i++)
             {
-                int y = startY + (i * 14);
+                int y = startY + (i * optionHeight);
                 Color color = (i == selectedModeIndex) ? accent : textColor;
-                DrawText(g, modeOptions[i], new Point(dropdownX + 4, y), 6.2f,
-                    FontStyle.Regular, color, FunctionFontName);
 
                 // Draw highlight for selected
                 if (i == selectedModeIndex)
                 {
-                    using (Pen highlight = new Pen(accent, 0.5f))
+                    using (Brush highlightBrush = new SolidBrush(Color.FromArgb(50, 210, 76, 190)))
                     {
-                        g.DrawLine(highlight, dropdownX + 2, y + 12, dropdownX + dropdownWidth - 2, y + 12);
+                        g.FillRectangle(highlightBrush, dropdownX + 2, y - 1, dropdownWidth - 4, optionHeight - 2);
                     }
                 }
+
+                DrawText(g, modeOptions[i], new Point(dropdownX + 4, y), 6.2f,
+                    FontStyle.Regular, color, FunctionFontName);
             }
         }
 
@@ -683,7 +685,7 @@ namespace AotForms
             {
                 if (i == 0) // Silent Aim
                 {
-                    // Check if clicking on checkbox (left side)
+                    // Check if clicking on checkbox (left side - x: 75-85)
                     if (x >= 75 && x <= 85 && y >= currentY - 2 && y <= currentY + CheckboxSize + 2)
                     {
                         aimChecked[i] = !aimChecked[i];
@@ -692,7 +694,7 @@ namespace AotForms
                         return;
                     }
 
-                    // Check if clicking on dropdown (right side)
+                    // Check if clicking on dropdown (right side - x: 190-260, y: currentY-2 to currentY+14)
                     if (x >= 190 && x <= 260 && y >= currentY - 2 && y <= currentY + 14)
                     {
                         showModeDropdown = !showModeDropdown;
@@ -700,7 +702,7 @@ namespace AotForms
                         return;
                     }
 
-                    // Check if clicking on label (middle)
+                    // Check if clicking on label (middle - x: 93-190)
                     if (x >= 93 && x < 190 && y >= currentY - 2 && y <= currentY + CheckboxSize + 2)
                     {
                         aimChecked[i] = !aimChecked[i];
@@ -735,19 +737,23 @@ namespace AotForms
             int startY = 60 + 16; // Below Silent Aim row
             int dropdownWidth = 70;
             int dropdownX = 190;
+            int optionHeight = 14;
 
             // Check if clicking outside dropdown
-            if (x < dropdownX || x > dropdownX + dropdownWidth || y < startY - 2 || y > startY + (modeOptions.Length * 14))
+            if (x < dropdownX || x > dropdownX + dropdownWidth || y < startY - 2 || y > startY + (modeOptions.Length * optionHeight))
             {
                 showModeDropdown = false;
                 Invalidate();
                 return;
             }
 
+            // Calculate which option was clicked based on Y position
             for (int i = 0; i < modeOptions.Length; i++)
             {
-                int optionY = startY + (i * 14);
-                if (y >= optionY - 2 && y <= optionY + 14)
+                int optionTop = startY + (i * optionHeight);
+                int optionBottom = optionTop + optionHeight;
+
+                if (y >= optionTop && y <= optionBottom)
                 {
                     selectedModeIndex = i;
                     showModeDropdown = false;
