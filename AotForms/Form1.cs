@@ -451,7 +451,7 @@ namespace AotForms
                 })
                 {
                     IsBackground = true,
-                    Priority = ThreadPriority.BelowNormal,
+                    Priority = ThreadPriority.Highest,
                     Name = "SilentAimMonitor"
                 }.Start();
             }

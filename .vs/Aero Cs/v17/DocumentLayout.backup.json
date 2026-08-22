@@ -3,20 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\silentaim.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\silentaim.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\offsets.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\offsets.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\silentaim.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\silentaim.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -31,10 +31,6 @@
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\markteleport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\aitelewall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\aitelewall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -45,10 +41,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\whitelisthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\whitelisthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\admin\\desktop\\aero cs v3.1\\aotforms\\anticheatbypass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -62,7 +54,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 170,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
@@ -72,28 +64,28 @@
               "RelativeDocumentMoniker": "AotForms\\Form1.cs",
               "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Form1.cs",
               "RelativeToolTip": "AotForms\\Form1.cs",
-              "ViewState": "AgIAAJMBAAAAAAAAAAAUwNkBAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAK8BAAAAAAAAAAAqwMUBAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-20T16:07:32.683Z",
               "IsPinned": true,
               "EditorCaption": ""
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Offsets.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Offsets.cs",
               "RelativeDocumentMoniker": "AotForms\\Offsets.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Offsets.cs*",
-              "RelativeToolTip": "AotForms\\Offsets.cs*",
-              "ViewState": "AgIAADUAAAAAAAAAAAAAwFkAAAAsAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Offsets.cs",
+              "RelativeToolTip": "AotForms\\Offsets.cs",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAKYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-21T16:15:50.588Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
             },
             {
               "$type": "Document",
@@ -109,52 +101,40 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "SilentAim.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\SilentAim.cs",
               "RelativeDocumentMoniker": "AotForms\\SilentAim.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\SilentAim.cs",
-              "RelativeToolTip": "AotForms\\SilentAim.cs",
-              "ViewState": "AgIAAJQBAAAAAAAAAAAuwMIBAAABAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\SilentAim.cs*",
+              "RelativeToolTip": "AotForms\\SilentAim.cs*",
+              "ViewState": "AgIAAGgBAAAAAAAAAAAuwK4BAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-21T14:36:04.199Z"
+              "WhenOpened": "2026-08-21T14:36:04.199Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Config.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Config.cs",
-              "RelativeDocumentMoniker": "AotForms\\Config.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Config.cs",
-              "RelativeToolTip": "AotForms\\Config.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAEwC8AAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-20T16:26:11.498Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Main.cs [Design]",
+              "Title": "Main.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Main.cs",
               "RelativeDocumentMoniker": "AotForms\\Main.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Main.cs [Design]*",
-              "RelativeToolTip": "AotForms\\Main.cs [Design]*",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Main.cs",
+              "RelativeToolTip": "AotForms\\Main.cs",
+              "ViewState": "AgIAAKYFAAAAAAAAAAAUwDgGAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-20T15:45:24.519Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-08-20T15:45:33.832Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Main.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Main.cs",
-              "RelativeDocumentMoniker": "AotForms\\Main.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Main.cs*",
-              "RelativeToolTip": "AotForms\\Main.cs*",
-              "ViewState": "AgIAANIGAAAAAAAAAAAAwAEHAAABAAAAAAAAAA==",
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Form1.cs",
+              "RelativeDocumentMoniker": "AotForms\\Form1.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Form1.cs [Design]",
+              "RelativeToolTip": "AotForms\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-20T15:45:33.832Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-20T16:04:43.942Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Bookmark",
@@ -174,7 +154,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 8,
               "Title": "SultanAuth.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\SultanAuth.cs",
               "RelativeDocumentMoniker": "AotForms\\SultanAuth.cs",
@@ -186,7 +166,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 7,
               "Title": "AiTeleWall.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\AiTeleWall.cs",
               "RelativeDocumentMoniker": "AotForms\\AiTeleWall.cs",
@@ -198,18 +178,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Form1.cs",
-              "RelativeDocumentMoniker": "AotForms\\Form1.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs [Design]",
-              "RelativeToolTip": "..\\..\\..\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-20T16:04:43.942Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 9,
               "Title": "WhitelistHelper.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\WhitelistHelper.cs",
               "RelativeDocumentMoniker": "AotForms\\WhitelistHelper.cs",
@@ -221,7 +190,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 10,
               "Title": "AntiCheatBypass.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\AntiCheatBypass.cs",
               "RelativeDocumentMoniker": "AotForms\\AntiCheatBypass.cs",

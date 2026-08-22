@@ -39,11 +39,6 @@ namespace AotForms
         private int selectedTab = 0;
         private int keybindScrollOffset;
 
-        // Silent Aim Mode Dropdown
-        private bool showModeDropdown = false;
-        private int selectedModeIndex = 0; // 0=Mode1, 1=Mode2, 2=Mode4
-        private readonly string[] modeOptions = { "Mode 1", "Mode 2", "Mode 4" };
-
         // Status Overlay
         private StatusOverlayForm statusOverlay;
 
@@ -255,12 +250,6 @@ namespace AotForms
             DrawTabs(g);
             DrawContent(g);
             g.Restore(contentState);
-
-            // Draw dropdown popup if shown
-            if (showModeDropdown && selectedTab == 0)
-            {
-                DrawDropdownPopup(g);
-            }
         }
 
         private void DrawHeader(Graphics g)
@@ -319,45 +308,8 @@ namespace AotForms
             int y = 60;
             for (int i = 0; i < aimOptions.Length; i++)
             {
-                if (i == 0) // Silent Aim - draw with dropdown
-                {
-                    DrawOptionRowWithDropdown(g, aimOptions[i], y, aimChecked[i]);
-                }
-                else
-                {
-                    DrawOptionRow(g, aimOptions[i], y, aimChecked[i]);
-                }
+                DrawOptionRow(g, aimOptions[i], y, aimChecked[i]);
                 y += 16;
-            }
-        }
-
-        private void DrawOptionRowWithDropdown(Graphics g, string label, int y, bool isChecked)
-        {
-            // Draw checkbox
-            DrawCheckbox(g, new Rectangle(75, y, CheckboxSize, CheckboxSize), isChecked);
-            DrawText(g, label, new Point(93, y - 1), FunctionFontSize, FontStyle.Regular, textColor, FunctionFontName);
-
-            // Draw dropdown box next to it
-            Rectangle dropdownRect = new Rectangle(190, y - 2, 70, 14);
-            using (GraphicsPath shape = RoundedRect(dropdownRect, 3))
-            using (Brush fill = new SolidBrush(Color.FromArgb(25, 25, 31)))
-            using (Pen outline = new Pen(Color.FromArgb(75, 75, 85), 0.8f))
-            {
-                g.FillPath(fill, shape);
-                g.DrawPath(outline, shape);
-            }
-
-            // Draw selected mode text
-            string selectedText = modeOptions[selectedModeIndex];
-            DrawText(g, selectedText, new Point(dropdownRect.X + 4, y), 6.2f,
-                FontStyle.Regular, accent, FunctionFontName);
-
-            // Draw dropdown arrow
-            using (Pen arrowPen = new Pen(mutedText, 1.2f))
-            {
-                g.DrawLine(arrowPen, dropdownRect.Right - 12, dropdownRect.Y + 4, dropdownRect.Right - 6, dropdownRect.Y + 4);
-                g.DrawLine(arrowPen, dropdownRect.Right - 10, dropdownRect.Y + 8, dropdownRect.Right - 8, dropdownRect.Y + 8);
-                g.DrawLine(arrowPen, dropdownRect.Right - 12, dropdownRect.Y + 12, dropdownRect.Right - 6, dropdownRect.Y + 12);
             }
         }
 
@@ -551,44 +503,6 @@ namespace AotForms
             return path;
         }
 
-        // ===== DROPDOWN POPUP =====
-        private void DrawDropdownPopup(Graphics g)
-        {
-            int startY = 60 + 16; // Below Silent Aim row
-            int dropdownWidth = 70;
-            int dropdownX = 190;
-            int optionHeight = 14;
-
-            // Draw dropdown background
-            Rectangle dropdownRect = new Rectangle(dropdownX, startY - 2, dropdownWidth, modeOptions.Length * optionHeight + 2);
-            using (GraphicsPath shape = RoundedRect(dropdownRect, 3))
-            using (Brush fill = new SolidBrush(Color.FromArgb(30, 30, 38)))
-            using (Pen outline = new Pen(Color.FromArgb(75, 75, 85), 0.8f))
-            {
-                g.FillPath(fill, shape);
-                g.DrawPath(outline, shape);
-            }
-
-            // Draw each option
-            for (int i = 0; i < modeOptions.Length; i++)
-            {
-                int y = startY + (i * optionHeight);
-                Color color = (i == selectedModeIndex) ? accent : textColor;
-
-                // Draw highlight for selected
-                if (i == selectedModeIndex)
-                {
-                    using (Brush highlightBrush = new SolidBrush(Color.FromArgb(50, 210, 76, 190)))
-                    {
-                        g.FillRectangle(highlightBrush, dropdownX + 2, y - 1, dropdownWidth - 4, optionHeight - 2);
-                    }
-                }
-
-                DrawText(g, modeOptions[i], new Point(dropdownX + 4, y), 6.2f,
-                    FontStyle.Regular, color, FunctionFontName);
-            }
-        }
-
         // ===== MOUSE AND KEYBOARD =====
         private void FormMouseDown(object sender, MouseEventArgs e)
         {
@@ -654,8 +568,6 @@ namespace AotForms
                     if (contentX >= starts[i] && contentX <= ends[i])
                     {
                         selectedTab = i;
-                        // Close dropdown when switching tabs
-                        showModeDropdown = false;
                         Invalidate();
                         return;
                     }
@@ -683,97 +595,14 @@ namespace AotForms
 
             for (int i = 0; i < aimOptions.Length; i++)
             {
-                if (i == 0) // Silent Aim
+                if (IsOptionHit(x, y, currentY))
                 {
-                    // Check if clicking on checkbox (left side - x: 75-85)
-                    if (x >= 75 && x <= 85 && y >= currentY - 2 && y <= currentY + CheckboxSize + 2)
-                    {
-                        aimChecked[i] = !aimChecked[i];
-                        ApplyAimOption(i);
-                        Invalidate();
-                        return;
-                    }
-
-                    // Check if clicking on dropdown (right side - x: 190-260, y: currentY-2 to currentY+14)
-                    if (x >= 190 && x <= 260 && y >= currentY - 2 && y <= currentY + 14)
-                    {
-                        showModeDropdown = !showModeDropdown;
-                        Invalidate();
-                        return;
-                    }
-
-                    // Check if clicking on label (middle - x: 93-190)
-                    if (x >= 93 && x < 190 && y >= currentY - 2 && y <= currentY + CheckboxSize + 2)
-                    {
-                        aimChecked[i] = !aimChecked[i];
-                        ApplyAimOption(i);
-                        Invalidate();
-                        return;
-                    }
-                }
-                else
-                {
-                    if (IsOptionHit(x, y, currentY))
-                    {
-                        aimChecked[i] = !aimChecked[i];
-                        ApplyAimOption(i);
-                        Invalidate();
-                        return;
-                    }
-                }
-
-                currentY += 16;
-            }
-
-            // Handle dropdown selection if dropdown is shown
-            if (showModeDropdown)
-            {
-                HandleDropdownClick(x, y);
-            }
-        }
-
-        private void HandleDropdownClick(int x, int y)
-        {
-            int startY = 60 + 16; // Below Silent Aim row
-            int dropdownWidth = 70;
-            int dropdownX = 190;
-            int optionHeight = 14;
-
-            // Check if clicking outside dropdown
-            if (x < dropdownX || x > dropdownX + dropdownWidth || y < startY - 2 || y > startY + (modeOptions.Length * optionHeight))
-            {
-                showModeDropdown = false;
-                Invalidate();
-                return;
-            }
-
-            // Calculate which option was clicked based on Y position
-            for (int i = 0; i < modeOptions.Length; i++)
-            {
-                int optionTop = startY + (i * optionHeight);
-                int optionBottom = optionTop + optionHeight;
-
-                if (y >= optionTop && y <= optionBottom)
-                {
-                    selectedModeIndex = i;
-                    showModeDropdown = false;
-
-                    // Update Config
-                    Config.SilentAimMode1 = (i == 0);
-                    Config.SilentAimMode2 = (i == 1);
-                    Config.SilentAimMode4 = (i == 2);
-
-                    // If Silent Aim is enabled, restart it to apply new mode
-                    if (Config.SilentAim)
-                    {
-                        SilentAim2.Stop();
-                        SilentAim2.Start();
-                    }
-
-                    SetStatus("Silent Aim Mode: " + modeOptions[i], Color.FromArgb(120, 230, 120));
+                    aimChecked[i] = !aimChecked[i];
+                    ApplyAimOption(i);
                     Invalidate();
                     return;
                 }
+                currentY += 16;
             }
         }
 
@@ -954,29 +783,6 @@ namespace AotForms
             Invalidate();
 
             // Any other threads will stop when the form closes
-        }
-
-        // ===== SILENT AIM MODE APPLICATION =====
-        private void ApplyCurrentMode()
-        {
-            switch (selectedModeIndex)
-            {
-                case 0:
-                    Config.SilentAimMode1 = true;
-                    Config.SilentAimMode2 = false;
-                    Config.SilentAimMode4 = false;
-                    break;
-                case 1:
-                    Config.SilentAimMode1 = false;
-                    Config.SilentAimMode2 = true;
-                    Config.SilentAimMode4 = false;
-                    break;
-                case 2:
-                    Config.SilentAimMode1 = false;
-                    Config.SilentAimMode2 = false;
-                    Config.SilentAimMode4 = true;
-                    break;
-            }
         }
 
         // ===== GAME TIMER =====
@@ -1271,7 +1077,6 @@ namespace AotForms
                     if (aimChecked[0])
                     {
                         Config.SilentAim = true;
-                        ApplyCurrentMode();
                         SilentAim2.Start();
                     }
                     else
@@ -1569,12 +1374,6 @@ namespace AotForms
             miscChecked[3] = Config.FlipEnemyUpsideDown;
             miscChecked[4] = Config.ClimbUpEnabled;
             miscChecked[5] = Config.TeleportMarkEnabled;
-
-            // Load Silent Aim mode
-            if (Config.SilentAimMode1) selectedModeIndex = 0;
-            else if (Config.SilentAimMode2) selectedModeIndex = 1;
-            else if (Config.SilentAimMode4) selectedModeIndex = 2;
-            else selectedModeIndex = 0; // Default
 
             isWhitelisted = Config.IsWhitelisted;
             currentUid = Config.UserUID;

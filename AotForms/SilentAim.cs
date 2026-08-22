@@ -27,20 +27,12 @@ namespace AotForms
         private const int SleepNoTargetMs = 10;
         private const int SleepMicroDelay = 1;
 
-        // Constants
-        private const float MaxDistance = 300.0f;
-        private const float MinHeadHeight = 0.5f;
-        private const float MaxHeadHeight = 4.0f;
-
-        // CRITICAL: Optimal write count based on your findings
-        // 30-40 writes is the sweet spot - enough to redirect bullets, not enough to trigger detection
-        private const int WRITE_COUNT = 35;  // Balanced between 5 (ban) and 200 (blacklist)
+        // WRITE_COUNT - Minimal writes to avoid affecting other values
+        private const int WRITE_COUNT = 35;
 
         // Cache for weapon data
         private static uint _cachedWeaponData = 0;
-        private static uint _cachedLocalPlayer = 0;
         private static Vector3 _cachedDirection = Vector3.Zero;
-        private static uint _cachedWeaponOffset = 0;
         private static bool _cacheValid = false;
 
         // Frame skipping
@@ -51,6 +43,9 @@ namespace AotForms
         private static List<Entity>? _entityCache = null;
         private static DateTime _entityCacheTime = DateTime.MinValue;
         private static readonly TimeSpan _entityCacheDuration = TimeSpan.FromMilliseconds(50);
+
+        // Firing state tracking
+        private static bool _hasWrittenThisShot = false;
         #endregion
 
         #region Public Methods
@@ -71,7 +66,7 @@ namespace AotForms
             _thread = new Thread(SilentAimWorker)
             {
                 IsBackground = true,
-                Priority = ThreadPriority.BelowNormal,
+                Priority = ThreadPriority.AboveNormal,
                 Name = "SilentAimThread"
             };
             _thread.Start();
@@ -98,17 +93,33 @@ namespace AotForms
                             continue;
                         }
 
+                        // Check if firing - using sAim1
                         if (!InternalMemory.Read<bool>(localPlayer + Offsets.sAim1, out bool isFiring))
                         {
                             Thread.Sleep(SleepMicroDelay);
                             continue;
                         }
 
+                        // Reset when not firing
                         if (!isFiring)
                         {
                             _wasFiring = false;
                             _cacheValid = false;
+                            _hasWrittenThisShot = false;
                             ClearSilentAim();
+                            Thread.Sleep(SleepMicroDelay);
+                            continue;
+                        }
+
+                        // Only write on new shot
+                        bool isNewShot = isFiring && !_wasFiring;
+                        _wasFiring = isFiring;
+
+                        if (isNewShot)
+                            _hasWrittenThisShot = false;
+
+                        if (_hasWrittenThisShot)
+                        {
                             Thread.Sleep(SleepMicroDelay);
                             continue;
                         }
@@ -116,14 +127,11 @@ namespace AotForms
                         _frameCounter++;
                         if (_frameCounter % PROCESS_EVERY_N_FRAMES != 0)
                         {
-                            if (_cacheValid && CurrentTarget != null)
-                            {
-                                ApplyCachedDirection((uint)localPlayer);
-                            }
                             Thread.Sleep(SleepMicroDelay);
                             continue;
                         }
 
+                        // Get target - Closest to Crosshair
                         Entity? target = GetTargetClosestToCrosshair();
                         BestTarget = target;
 
@@ -136,10 +144,7 @@ namespace AotForms
                             continue;
                         }
 
-                        bool shotEdge = isFiring && !_wasFiring;
-                        _wasFiring = isFiring;
-
-                        if (shotEdge)
+                        if (isNewShot)
                             _shotCounter++;
 
                         if (target != CurrentTarget)
@@ -148,6 +153,7 @@ namespace AotForms
                             CurrentTarget = target;
                             LastTargetHealth = target.Health;
                             _cacheValid = false;
+                            _hasWrittenThisShot = false;
                         }
 
                         if (target.Health > 0 && target.Health != LastTargetHealth)
@@ -160,7 +166,15 @@ namespace AotForms
                             LastTargetHealth = currentHealth;
                         }
 
-                        ApplyBulletDirection((uint)localPlayer, target);
+                        // Apply bullet direction (only once per shot)
+                        if (!_hasWrittenThisShot)
+                        {
+                            bool result = ApplyBulletDirection((uint)localPlayer, target);
+                            if (result)
+                            {
+                                _hasWrittenThisShot = true;
+                            }
+                        }
                     }
                     catch (ThreadInterruptedException)
                     {
@@ -227,17 +241,16 @@ namespace AotForms
             LastTargetHealth = 0;
             _shotCounter = 0;
             _wasFiring = false;
+            _hasWrittenThisShot = false;
             _cachedWeaponData = 0;
-            _cachedLocalPlayer = 0;
             _cachedDirection = Vector3.Zero;
-            _cachedWeaponOffset = 0;
             _cacheValid = false;
             _entityCache = null;
             _entityCacheTime = DateTime.MinValue;
         }
         #endregion
 
-        #region Target Selection
+        #region Target Selection - Closest to Crosshair Only
         private static Entity? GetTargetClosestToCrosshair()
         {
             if (Core.Width <= 0 || Core.Height <= 0 || !Core.HaveMatrix) return null;
@@ -257,6 +270,7 @@ namespace AotForms
                 if (!entity.IsKnown || entity.IsDead) continue;
                 if (Config.IgnoreKnocked && entity.IsKnocked) continue;
 
+                // HEAD ONLY
                 Vector3 headPos = entity.Head;
                 if (!IsValidVector(headPos) || headPos == Vector3.Zero) continue;
 
@@ -295,75 +309,41 @@ namespace AotForms
         #region Core Logic
         private static Vector3 GetBoneForShot(Entity target, int shotIdx)
         {
-            return (IsValidVector(target.Head) && target.Head != Vector3.Zero)
-                ? target.Head
-                : Vector3.Zero;
-        }
+            // HEAD ONLY
+            if (IsValidVector(target.Head) && target.Head != Vector3.Zero)
+                return target.Head;
 
-        // ===== GET SELECTED OFFSET BASED ON CONFIG MODE =====
-        private static uint GetSelectedOffset(uint weaponData)
-        {
-            // Mode 1 (sAim1) - Default if nothing selected
-            if (Config.SilentAimMode1)
-                return weaponData + Offsets.sAim1;
+            // Fallback to Neck if Head is invalid
+            if (IsValidVector(target.Neck) && target.Neck != Vector3.Zero)
+                return target.Neck;
 
-            // Mode 2 (sAim2)
-            if (Config.SilentAimMode2)
-                return weaponData + Offsets.sAim2;
+            // Fallback to Spine if Head and Neck are invalid
+            if (IsValidVector(target.Spine) && target.Spine != Vector3.Zero)
+                return target.Spine;
 
-            // Mode 4 (sAim4)
-            if (Config.SilentAimMode4)
-                return weaponData + Offsets.sAim4;
-
-            // Default to Mode 1 if nothing selected
-            return weaponData + Offsets.sAim1;
-        }
-
-        // ===== APPLY DIRECTION WRITES WITH SELECTED MODE =====
-        private static void ApplyDirectionWrites(Vector3 direction)
-        {
-            try
-            {
-                uint selectedOffset = GetSelectedOffset(_cachedWeaponData);
-                for (int i = 0; i < WRITE_COUNT; i++)
-                {
-                    InternalMemory.Write<Vector3>(selectedOffset, direction);
-                }
-            }
-            catch { }
-        }
-
-        private static void ApplyCachedDirection(uint localPlayer)
-        {
-            if (!_cacheValid || _cachedWeaponOffset == 0 || _cachedDirection == Vector3.Zero)
-                return;
-
-            try
-            {
-                ApplyDirectionWrites(_cachedDirection);
-            }
-            catch { }
+            return Vector3.Zero;
         }
 
         private static bool ApplyBulletDirection(uint localPlayer, Entity target)
         {
             try
             {
-                if (_cacheValid && _cachedWeaponData != 0)
-                {
-                    // Use cached weapon data
-                }
-                else
-                {
-                    if (!InternalMemory.Read<uint>(localPlayer + Offsets.sAim2, out uint weaponData))
-                        return false;
+                // Read weapon using correct offsets
+                if (!InternalMemory.Read<uint>(localPlayer + Offsets.Weapon, out uint weapon))
+                    return false;
 
-                    if (weaponData == 0 || weaponData < 0x10000)
-                        return false;
+                if (weapon == 0 || weapon < 0x10000)
+                    return false;
 
-                    _cachedWeaponData = weaponData;
-                }
+                if (!InternalMemory.Read<uint>(weapon + Offsets.WeaponData, out uint weaponData))
+                    return false;
 
+                if (weaponData == 0 || weaponData < 0x10000)
+                    return false;
+
+                _cachedWeaponData = weaponData;
+
+                // Get target position - HEAD ONLY
                 Vector3 targetPos = GetBoneForShot(target, _shotCounter);
                 if (!IsValidVector(targetPos) || targetPos == Vector3.Zero)
                 {
@@ -371,9 +351,11 @@ namespace AotForms
                     return false;
                 }
 
-                if (!InternalMemory.Read<Vector3>(_cachedWeaponData + Offsets.sAim3, out Vector3 startPosition))
+                // Read start position from sAim3
+                if (!InternalMemory.Read<Vector3>(weaponData + Offsets.sAim3, out Vector3 startPosition))
                     return false;
 
+                // Calculate direction
                 Vector3 direction = targetPos - startPosition;
                 if (direction == Vector3.Zero)
                 {
@@ -385,18 +367,15 @@ namespace AotForms
                 if (length > 0)
                     direction /= length;
 
-                if (_cacheValid && _cachedWeaponOffset != 0 &&
-                    Vector3.Distance(_cachedDirection, direction) < 0.001f)
+                // Write to sAim2 (or sAim1 depending on what works)
+                uint targetOffset = weaponData + Offsets.sAim2;
+                for (int i = 0; i < WRITE_COUNT; i++)
                 {
-                    ApplyDirectionWrites(direction);
-                    return true;
+                    InternalMemory.Write<Vector3>(targetOffset, direction);
                 }
 
                 _cachedDirection = direction;
-                _cachedWeaponOffset = 1;
                 _cacheValid = true;
-
-                ApplyDirectionWrites(direction);
 
                 return true;
             }
@@ -416,14 +395,15 @@ namespace AotForms
                 {
                     if (InternalMemory.Read<uint>(weapon + Offsets.WeaponData, out uint weaponData) && weaponData != 0)
                     {
-                        // Clear all three offsets to be safe
-                        if (Offsets.sAim1 != 0)
-                        {
-                            InternalMemory.Write<Vector3>(weaponData + Offsets.sAim1, Vector3.Zero);
-                        }
+                        // Clear sAim2 (where we write)
                         if (Offsets.sAim2 != 0)
                         {
                             InternalMemory.Write<Vector3>(weaponData + Offsets.sAim2, Vector3.Zero);
+                        }
+                        // Also clear sAim1 and sAim4 to be safe
+                        if (Offsets.sAim1 != 0)
+                        {
+                            InternalMemory.Write<Vector3>(weaponData + Offsets.sAim1, Vector3.Zero);
                         }
                         if (Offsets.sAim4 != 0)
                         {
@@ -434,7 +414,7 @@ namespace AotForms
 
                 _cacheValid = false;
                 _cachedDirection = Vector3.Zero;
-                _cachedWeaponOffset = 0;
+                _hasWrittenThisShot = false;
             }
             catch { }
         }
