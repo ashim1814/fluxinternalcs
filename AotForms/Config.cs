@@ -40,6 +40,7 @@ namespace AotForms
 
         // Inside your Config class
         public static bool teliv2 = false;
+        public static bool CloseEnemy = false;
 
         // Bone Selection Settings
         public static bool AimAtHead = true;
@@ -250,7 +251,7 @@ namespace AotForms
         public static float UnderwalkDepth = 8f;  // Adjustable depth
 
         // ===== WHITELIST SETTINGS =====
-        public static string ApiUrl = "http://usa6.kerit.cloud:9801/check/";
+        public static string ApiUrl = "http://2.56.246.128:30268/check/";
         public static string UserUID = "";
         public static bool IsWhitelisted = false;
 

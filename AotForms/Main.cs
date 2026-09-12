@@ -31,13 +31,14 @@ namespace AotForms
         private Point dragStart;
 
         // UI state arrays
-        private bool[] miscChecked = new bool[6];
+        private bool[] miscChecked = new bool[7];
         private bool[] aimChecked = new bool[4];
         private bool[] visualChecked = new bool[11];
-        private readonly Keys[] assignedKeys = new Keys[9];
+        private readonly Keys[] assignedKeys = new Keys[10];
         private int listeningBind = -1;
         private int selectedTab = 0;
         private int keybindScrollOffset;
+        private int[] tabWidths = new int[5];
 
         // Status Overlay
         private StatusOverlayForm statusOverlay;
@@ -92,8 +93,8 @@ namespace AotForms
             "Esp Auto Refresh",
             "Game Timer"
         };
-        private readonly string[] miscOptions = { "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up", "Teleport Mark" };
-        private readonly string[] keybindFunctions = { "Silent Aim", "Enemy Pull", "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up", "Teleport Mark", "Hide Menu" };
+        private readonly string[] miscOptions = { "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up", "Teleport Mark", "Close Enemy" };
+        private readonly string[] keybindFunctions = { "Silent Aim", "Enemy Pull", "Spawn Break", "Speed Boost", "Dive Kill", "Flip Enemy", "Climb Up", "Teleport Mark", "Close Enemy", "Hide Menu" };
 
         // ===== CONSTRUCTOR =====
         public Main(IntPtr handle)
@@ -189,6 +190,7 @@ namespace AotForms
         }
 
         // ===== CORRECT MAPPING FOR KEYBIND TO FUNCTION =====
+
         private void ToggleFunctionByIndex(int index)
         {
             if (index < 0 || index >= assignedKeys.Length) return;
@@ -209,6 +211,11 @@ namespace AotForms
                 ApplyMiscOption(5);
             }
             else if (index == 8)
+            {
+                miscChecked[6] = !miscChecked[6];
+                ApplyMiscOption(6);
+            }
+            else if (index == 9)
             {
                 ToggleMenuVisibility();
             }
@@ -269,26 +276,30 @@ namespace AotForms
 
         private void DrawTabs(Graphics g)
         {
-            int[] x = { 75, 130, 210, 270, 340 };
+            int[] tabX = { 85, 155, 225, 295, 365 };
+
+            using (Font font = new Font(UiFontName, UiFontSize, FontStyle.Bold, GraphicsUnit.Point))
+            {
+                for (int i = 0; i < tabs.Length; i++)
+                {
+                    SizeF textSize = g.MeasureString(tabs[i], font);
+                    tabWidths[i] = (int)textSize.Width;
+                }
+            }
+
             for (int i = 0; i < tabs.Length; i++)
             {
                 Color color = i == selectedTab ? textColor : mutedText;
-                DrawText(g, tabs[i], new Point(x[i], 33), UiFontSize, FontStyle.Bold, color);
+                int centeredX = tabX[i] - (tabWidths[i] / 2);
+                DrawText(g, tabs[i], new Point(centeredX, 33), UiFontSize, FontStyle.Bold, color);
             }
 
             using (Pen rowLine = new Pen(panelLine))
                 g.DrawLine(rowLine, 1 - ContentOffsetX, 50, DesignWidth - 2 - ContentOffsetX, 50);
 
-            int underlineWidth = selectedTab switch
-            {
-                0 => 16,
-                1 => 28,
-                2 => 20,
-                3 => 34,
-                _ => 34
-            };
+            int underlineX = tabX[selectedTab] - (tabWidths[selectedTab] / 2);
             using (Pen underline = new Pen(accent, 1.2f))
-                g.DrawLine(underline, x[selectedTab], 46, x[selectedTab] + underlineWidth, 46);
+                g.DrawLine(underline, underlineX, 46, underlineX + tabWidths[selectedTab], 46);
         }
 
         private void DrawContent(Graphics g)
@@ -561,11 +572,14 @@ namespace AotForms
             // Tabs
             if (y >= 33 && y <= 50)
             {
-                int[] starts = { 72, 127, 207, 267, 337 };
-                int[] ends = { 90, 155, 235, 295, 365 };
+                int[] tabX = { 85, 155, 225, 295, 365 };
+
                 for (int i = 0; i < tabs.Length; i++)
                 {
-                    if (contentX >= starts[i] && contentX <= ends[i])
+                    int startX = tabX[i] - (tabWidths[i] / 2) - 5;
+                    int endX = tabX[i] + (tabWidths[i] / 2) + 5;
+
+                    if (contentX >= startX && contentX <= endX)
                     {
                         selectedTab = i;
                         Invalidate();
@@ -771,6 +785,14 @@ namespace AotForms
                 TeleportMark.Stop();
                 Config.TeleportMarkEnabled = false;
                 miscChecked[5] = false;
+            }
+
+            // Stop Close Enemy (ADD THIS)
+            if (Config.CloseEnemy)
+            {
+                CloseEnemy.Stop();
+                Config.CloseEnemy = false;
+                miscChecked[6] = false;
             }
 
             // Stop Auto Refresh
@@ -1189,6 +1211,20 @@ namespace AotForms
                     SetStatus("Teleport Mark: " + (miscChecked[5] ? "ON" : "OFF"),
                         miscChecked[5] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
                     break;
+                case 6: // Close Enemy
+                    if (miscChecked[6])
+                    {
+                        Config.CloseEnemy = true;
+                        CloseEnemy.Work();
+                    }
+                    else
+                    {
+                        Config.CloseEnemy = false;
+                        CloseEnemy.Stop();
+                    }
+                    SetStatus("Close Enemy: " + (miscChecked[6] ? "ON" : "OFF"),
+                        miscChecked[6] ? Color.FromArgb(120, 230, 120) : Color.FromArgb(255, 150, 150));
+                    break;
             }
         }
 
@@ -1374,6 +1410,7 @@ namespace AotForms
             miscChecked[3] = Config.FlipEnemyUpsideDown;
             miscChecked[4] = Config.ClimbUpEnabled;
             miscChecked[5] = Config.TeleportMarkEnabled;
+            miscChecked[6] = Config.CloseEnemy;
 
             isWhitelisted = Config.IsWhitelisted;
             currentUid = Config.UserUID;

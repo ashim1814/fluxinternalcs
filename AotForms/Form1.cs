@@ -471,6 +471,22 @@ namespace AotForms
                     Name = "AimRageMonitor"
                 }.Start();
             }
+
+            // Close enemy
+            if (Config.CloseEnemy)
+            {
+                new Thread(() => {
+                    Thread.Sleep(100);
+                    CloseEnemy.Work();
+                    while (Config.CloseEnemy)
+                        Thread.Sleep(1000);
+                })
+                {
+                    IsBackground = true,
+                    Priority = ThreadPriority.Normal,
+                    Name = "CloseEnemyMonitor"
+                }.Start();
+            }
         }
 
         protected override void OnPaint(PaintEventArgs e)
