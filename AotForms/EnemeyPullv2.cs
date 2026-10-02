@@ -9,7 +9,7 @@ namespace AotForms
     internal static class teliv2
     {
         private static Task teleTask;
-        private static CancellationTokenSource cts; 
+        private static CancellationTokenSource cts;
         private static bool isRunning = false;
 
         // ===== SETTINGS =====
@@ -19,14 +19,6 @@ namespace AotForms
 
         internal static void Work()
         {
-
-            if (!Config.IsWhitelisted)
-            {
-                Config.teliv2 = false;
-                isRunning = false;
-                return;
-            }
-
             if (isRunning) return;
 
             cts = new CancellationTokenSource();
@@ -40,14 +32,6 @@ namespace AotForms
                 {
                     while (!token.IsCancellationRequested)
                     {
-
-                        if (!Config.IsWhitelisted)
-                        {
-                            Config.teliv2 = false;
-                            isRunning = false;
-                            break; // Exit the loop immediately
-                        }
-
                         if (!Config.teliv2 || !Core.HaveMatrix || Core.Width <= 0 || Core.Height <= 0)
                         {
                             await Task.Delay(pullIntervalMs, token);
@@ -55,12 +39,12 @@ namespace AotForms
                         }
 
                         // Check for toggle key (optional - to switch between head/body while running)
-                      //  if ((WinAPI.GetAsyncKeyState(Config.TogglePullPointKey) & 1) != 0)
-                      //  {
-                       //     Config.PullAtHead = !Config.PullAtHead;
-                       //     await Task.Delay(200, token); // Debounce
-                       //     continue;
-                     //   }
+                        //  if ((WinAPI.GetAsyncKeyState(Config.TogglePullPointKey) & 1) != 0)
+                        //  {
+                        //     Config.PullAtHead = !Config.PullAtHead;
+                        //     await Task.Delay(200, token); // Debounce
+                        //     continue;
+                        //   }
 
                         // Check Aimbot Key
                         if ((WinAPI.GetAsyncKeyState(Config.AimbotKey) & 0x8000) == 0)
@@ -101,7 +85,6 @@ namespace AotForms
 
                         if (bestTarget != null && bestScreenDist <= screenPullRange)
                         {
-
                             Vector3 targetBonePos;
                             if (Config.PullAtHead)
                                 targetBonePos = bestTarget.Head;  // Pull to head
@@ -130,7 +113,7 @@ namespace AotForms
         {
             if (!isRunning) return;
 
-            isRunning = false; 
+            isRunning = false;
             if (cts != null)
             {
                 cts.Cancel();
@@ -171,23 +154,18 @@ namespace AotForms
         {
             try
             {
-
                 if (InternalMemory.Read(target.Address + (uint)Bones.Root, out uint rootBone) && rootBone != 0)
                 {
                     if (InternalMemory.Read(rootBone + 0x8, out uint t1) &&
                         InternalMemory.Read(t1 + 0x8, out uint t2) &&
                         InternalMemory.Read(t2 + 0x20, out uint matrixPtr))
                     {
-
                         if (InternalMemory.Read(matrixPtr + 0x60, out Vector3 currentRoot))
                         {
-
                             float depth = Vector3.Distance(Core.LocalMainCamera, targetBonePos);
                             Vector3 targetScreenPos = ScreenToWorld(screenCenter, depth);
 
                             Vector3 offset = targetScreenPos - targetBonePos;
-
-
 
                             Vector3 newRootPos = currentRoot + offset;
                             InternalMemory.Write(matrixPtr + 0x60, newRootPos);

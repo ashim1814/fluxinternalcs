@@ -3,7 +3,7 @@
     internal static class Offsets
     {
         internal static uint Il2Cpp;
-        internal static uint InitBase = 0xA986E9C;
+        internal static uint InitBase = 0xA342EFC;
         internal static uint StaticClass = 0x5C;
 
         // Game/Match
@@ -14,35 +14,35 @@
 
         // Player
         internal static uint Player_IsDead = 0x50;
-        internal static uint Player_Name = 0x2DC;
+        internal static uint Player_Name = 0x31C;
         internal static uint Player_Data = 0x48;
-        internal static uint Player_ShadowBase = 0x18B8;
+        internal static uint Player_ShadowBase = 0x1A60;
         internal static uint XPose = 0x78;
-        internal static uint IsClientBot = 0x2E4;
+        internal static uint IsClientBot = 0x324;
         internal static uint PlayerID = 0x268;
         internal static uint BaseProfileInfo = 0x18CC;
 
 
         // Avatar
         internal static uint Avatar = 0xA8;               //  0xA0
-        internal static uint AvatarManager = 0x4C0;       //  0x4C4
+        internal static uint AvatarManager = 0x504;       //  0x4C4
         internal static uint Avatar_Data = 0x14;
         internal static uint Avatar_Data_IsTeam = 0x59;
         internal static uint Avatar_IsVisible = 0x95;
 
         // Camera
-        internal static uint FollowCamera = 0x450;        //  0x454
+        internal static uint FollowCamera = 0x494;        //  0x454
         internal static uint Camera = 0x18;
-        internal static uint MainCameraTransform = 0x24C; //  0x254
+        internal static uint MainCameraTransform = 0x28C; //  0x254
         internal static uint ViewMatrix = 0xE8;
-        internal static uint AimRotation = 0x400;         //  0x404
+        internal static uint AimRotation = 0x440;         //  0x404
 
         // Observer
         internal static uint CurrentObserver = 0xB4;
         internal static uint ObserverPlayer = 0x28;
 
         // Aim
-        internal static uint AimbotVisible = 0x4A4;       //  0x4a8
+        internal static uint AimbotVisible = 0x4E8;       //  0x4a8
 
         // Silent Aim
         internal static uint sAim1 = 0x540;               //  0x544
@@ -52,9 +52,9 @@
         internal static uint SientAim = 0x32c;
 
         // Weapon
-        internal static uint Weapon = 0x3F4;              //  0x3f8
+        internal static uint Weapon = 0x434;              //  0x3f8
         internal static uint WeaponData = 0x58;
-        internal static uint WeaponInfo = 0x64;
+        internal static uint WeaponInfo = 0x950;
         internal static uint WeaponRecoil = 0xC;
         internal static uint WeaponName = 0x38;
         internal static uint WeaponID = 0x14;
@@ -62,7 +62,7 @@
         internal static uint CombineWeaponOnHand = 0x58;
         internal static uint IsCombineWeapon = 0xD8;
         internal static uint UnkPlayerWeaponInfoClass = 0x4A8;
-        internal static uint IS_FIRING = 0x544;
+        internal static uint IS_FIRING = 0x58C;
         internal static uint LastAimingInfoFromWeapon = 0x978;
         internal static uint StartPosition = 0x38;
         internal static uint RayDir = 0x2C;
@@ -75,26 +75,26 @@
         internal static uint Profile_UID = 0x8;
 
         internal static uint pomba = 0x4E0;
-        internal static uint weaponinfo = 0x874;
+        internal static uint weaponinfo = 0x950;
 
         internal static uint PlayerAttributes = 0x4BC;    //  0x4C0
-        internal static uint LocalPlayerAttributes = 0x4BC;
-        internal static uint NoReload = 0x99;
+        internal static uint LocalPlayerAttributes = 0x500;
+        internal static uint NoReload = 0xC1;
         internal static uint InSnowSlideWayDashing = 0x15E8;
 
         // Speed Internal
         internal static uint GameTimer = 0x10;
         internal static uint FixedDeltaTime = 0x24;
-        internal static uint ShadowState = 0x18B8;
+        internal static uint ShadowState = 0x1A60;
         internal static uint setposition = 0x60;
         internal static uint SimulationTimer =0x20;
 
         // UI/Map
         internal static uint m_UIScene = 0x8;
-        internal static uint m_BigMapCtrl = 0x218;
-        internal static uint m_MapContentCtrl = 0x54;
-        internal static uint m_LocalMapMarkController = 0x90;
-        internal static uint m_pos = 0x58;
+        internal static uint m_BigMapCtrl = 0x240;
+        internal static uint m_MapContentCtrl = 0x5C;
+        internal static uint m_LocalMapMarkController = 0x94;
+        internal static uint m_pos = 0x60;
         internal static uint bullet_hit = 0x2C;
 
         internal static uint CurrentId = 0x60;

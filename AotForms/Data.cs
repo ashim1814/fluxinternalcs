@@ -451,9 +451,7 @@ namespace AotForms
                                         case Bones.RightShoulder:
                                             player.RightShoulder = boneTransform;
                                             break;
-                                            break;
-                                        case Bones.LeftWristJoint:
-                                            player.LeftWristJoint = boneTransform;
+                                        
                                             break;
                                         case Bones.RightElbow:
                                             player.RightElbow = boneTransform;
