@@ -1,70 +1,66 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\",
+  "WorkspaceRootPath": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\offsets.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\offsets.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\offsets.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\enemeypullv2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\enemeypullv2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\bones.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\bones.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\bones.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\bones.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\closeenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\enemeypullv2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\enemeypullv2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\closeenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\closeenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\flipenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\flipenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\flipenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|C:\\Users\\Ashim\\Desktop\\FluxCorp\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\aimbotragesafe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\aimbotragesafe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\aimbotragesafe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\markteleport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\markteleport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\markteleport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\aitelewall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\aitelewall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\aitelewall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\sultanauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\sultanauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\sultanauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\whitelisthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\documents\\projects\\fluxinternalcs\\aotforms\\whitelisthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\whitelisthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|c:\\users\\ashim\\desktop\\fluxcorp\\aotforms\\anticheatbypass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DEE623EA-3B10-49EF-897D-36E0FAEFFB2C}|AotForms\\AotForms.csproj|solutionrelative:aotforms\\anticheatbypass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -74,47 +70,31 @@
       "DocumentGroups": [
         {
           "DockedWidth": 170,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "Form1.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Form1.cs",
               "RelativeDocumentMoniker": "AotForms\\Form1.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Form1.cs",
               "RelativeToolTip": "AotForms\\Form1.cs",
-              "ViewState": "AgIAABwCAAAAAAAAAAAQwEQCAAAcAAAAAAAAAA==",
+              "ViewState": "AgIAABMCAAAAAAAAAAAjwB8CAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-20T16:07:32.683Z",
               "IsPinned": true,
               "EditorCaption": ""
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "Bones.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Bones.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Bones.cs",
               "RelativeDocumentMoniker": "AotForms\\Bones.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Bones.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Bones.cs",
               "RelativeToolTip": "AotForms\\Bones.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAUwBUAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-21T05:28:22.345Z"
             },
@@ -122,9 +102,9 @@
               "$type": "Document",
               "DocumentIndex": 7,
               "Title": "CloseEnemy.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\CloseEnemy.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\CloseEnemy.cs",
               "RelativeDocumentMoniker": "AotForms\\CloseEnemy.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\CloseEnemy.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\CloseEnemy.cs",
               "RelativeToolTip": "AotForms\\CloseEnemy.cs",
               "ViewState": "AgIAAOMAAAAAAAAAAAAiwAoBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -134,11 +114,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Offsets.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Offsets.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Offsets.cs",
               "RelativeDocumentMoniker": "AotForms\\Offsets.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Offsets.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Offsets.cs",
               "RelativeToolTip": "AotForms\\Offsets.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADsAAAAAAAAAAAAQwFAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-21T16:15:50.588Z",
               "EditorCaption": ""
@@ -147,9 +127,9 @@
               "$type": "Document",
               "DocumentIndex": 10,
               "Title": "AimbotRageSafe.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AimbotRageSafe.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\AimbotRageSafe.cs",
               "RelativeDocumentMoniker": "AotForms\\AimbotRageSafe.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AimbotRageSafe.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\AimbotRageSafe.cs",
               "RelativeToolTip": "AotForms\\AimbotRageSafe.cs",
               "ViewState": "AgIAAL4AAAAAAAAAAAAcwMoAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -157,13 +137,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 3,
               "Title": "Main.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Main.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Main.cs",
               "RelativeDocumentMoniker": "AotForms\\Main.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Main.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Main.cs",
               "RelativeToolTip": "AotForms\\Main.cs",
-              "ViewState": "AgIAACoCAAAAAAAAAAAqwEECAAARAAAAAAAAAA==",
+              "ViewState": "AgIAADcGAAAAAAAAAAAuwF0GAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-20T15:45:33.832Z"
             },
@@ -171,9 +151,9 @@
               "$type": "Document",
               "DocumentIndex": 11,
               "Title": "Markteleport.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Markteleport.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Markteleport.cs",
               "RelativeDocumentMoniker": "AotForms\\Markteleport.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Markteleport.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Markteleport.cs",
               "RelativeToolTip": "AotForms\\Markteleport.cs",
               "ViewState": "AgIAACwAAAAAAAAAAAAIwEAAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -183,9 +163,9 @@
               "$type": "Document",
               "DocumentIndex": 13,
               "Title": "SultanAuth.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\SultanAuth.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\SultanAuth.cs",
               "RelativeDocumentMoniker": "AotForms\\SultanAuth.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\SultanAuth.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\SultanAuth.cs",
               "RelativeToolTip": "AotForms\\SultanAuth.cs",
               "ViewState": "AgIAADQAAAAAAAAAAAAqwFgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -195,9 +175,9 @@
               "$type": "Document",
               "DocumentIndex": 12,
               "Title": "AiTeleWall.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AiTeleWall.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\AiTeleWall.cs",
               "RelativeDocumentMoniker": "AotForms\\AiTeleWall.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AiTeleWall.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\AiTeleWall.cs",
               "RelativeToolTip": "AotForms\\AiTeleWall.cs",
               "ViewState": "AgIAACQAAAAAAAAAAAAAACkAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -207,9 +187,9 @@
               "$type": "Document",
               "DocumentIndex": 14,
               "Title": "WhitelistHelper.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\WhitelistHelper.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\WhitelistHelper.cs",
               "RelativeDocumentMoniker": "AotForms\\WhitelistHelper.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\WhitelistHelper.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\WhitelistHelper.cs",
               "RelativeToolTip": "AotForms\\WhitelistHelper.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -217,36 +197,23 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "AntiCheatBypass.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AntiCheatBypass.cs",
-              "RelativeDocumentMoniker": "AotForms\\AntiCheatBypass.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\AntiCheatBypass.cs",
-              "RelativeToolTip": "AotForms\\AntiCheatBypass.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-20T15:19:57.764Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "EnemeyPullv2.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\EnemeyPullv2.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\EnemeyPullv2.cs",
               "RelativeDocumentMoniker": "AotForms\\EnemeyPullv2.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\EnemeyPullv2.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\EnemeyPullv2.cs",
               "RelativeToolTip": "AotForms\\EnemeyPullv2.cs",
               "ViewState": "AgIAAFQAAAAAAAAAAAAkwJsAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-26T13:24:27.777Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-26T13:24:27.777Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "Data.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Data.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Data.cs",
               "RelativeDocumentMoniker": "AotForms\\Data.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Data.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Data.cs",
               "RelativeToolTip": "AotForms\\Data.cs",
               "ViewState": "AgIAAJIBAAAAAAAAAAAUwMUBAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -254,11 +221,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "Config.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Config.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Config.cs",
               "RelativeDocumentMoniker": "AotForms\\Config.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Config.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Config.cs",
               "RelativeToolTip": "AotForms\\Config.cs",
               "ViewState": "AgIAAO0AAAAAAAAAAAAuwAIBAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -268,9 +235,9 @@
               "$type": "Document",
               "DocumentIndex": 8,
               "Title": "flipenemy.cs",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\flipenemy.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\flipenemy.cs",
               "RelativeDocumentMoniker": "AotForms\\flipenemy.cs",
-              "ToolTip": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\flipenemy.cs",
+              "ToolTip": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\flipenemy.cs",
               "RelativeToolTip": "AotForms\\flipenemy.cs",
               "ViewState": "AgIAALIAAAAAAAAAAAAUwMAAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -280,22 +247,12 @@
               "$type": "Document",
               "DocumentIndex": 9,
               "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Ashim\\Desktop\\FluxCorp\\AotForms\\Form1.cs",
+              "DocumentMoniker": "C:\\Users\\ashim\\Documents\\Projects\\fluxinternalcs\\AotForms\\Form1.cs",
               "RelativeDocumentMoniker": "AotForms\\Form1.cs",
               "ToolTip": "C:\\Users\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Form1.cs [Design]",
-              "RelativeToolTip": "..\\..\\..\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Form1.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\Admin\\Desktop\\Aero CS V3.1\\AotForms\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-20T16:04:43.942Z"
-            }
-          ]
-        },
-        {
-          "DockedWidth": 77,
-          "SelectedChildIndex": -1,
-          "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
             }
           ]
         }

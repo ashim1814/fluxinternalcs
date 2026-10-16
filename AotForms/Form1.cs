@@ -538,7 +538,7 @@ namespace AotForms
                     return;
                 }
 
-                var moduleAddr = await adb.FindModule("com.dts.freefireth", "libil2cpp.so");
+                var moduleAddr = await adb.FindModule("com.dts.freefiremax", "libil2cpp.so");
                 if (moduleAddr == 0)
                 {
                     MessageBox.Show("Go to Lobby then Logout then try to apply.");
@@ -547,7 +547,7 @@ namespace AotForms
                 }
                 Offsets.Il2Cpp = moduleAddr;
 
-                var unityAddr = await adb.FindModule("com.dts.freefireth", "libunity.so");
+                var unityAddr = await adb.FindModule("com.dts.freefiremax", "libunity.so");
                 Core.LibUnity = unityAddr;
 
                 Core.Handle = FindRenderWindow(mainHandle);
